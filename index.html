@@ -28,8 +28,8 @@ textarea,select{width:100%;font-size:17px;background:var(--deep);border:1.5px so
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #v-home:not([hidden]){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}#v-home form{flex:1}#v-home{overflow:clip;padding-top:calc(env(safe-area-inset-top,0px) + clamp(18px,4vw,34px))}
 #v-home h1{text-align:center;font-size:clamp(62px,19vw,136px);line-height:.95;padding-inline:8px}
-#arc{--w:clamp(98px,27vw,190px);position:relative;height:calc(var(--w)*1.42);margin-top:clamp(14px,3vw,26px)}
-#arc img{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:3/5;object-fit:cover;margin-left:calc(var(--w)/-2);border-radius:9px;transform-origin:50% 230%;transform:rotate(var(--a));box-shadow:0 0 0 2px var(--paper),-4px 6px 14px #0007;animation:arc .8s cubic-bezier(.2,.8,.3,1) backwards}
+#arc{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;--w:clamp(98px,27vw,190px);position:relative;height:calc(var(--w)*1.42);margin-top:clamp(14px,3vw,26px)}
+#arc img{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:3/5;object-fit:cover;margin-left:calc(var(--w)/-2);border-radius:9px;transform-origin:50% 230%;transform:rotate(calc(var(--a) + var(--o,0deg)));pointer-events:none;-webkit-touch-callout:none;box-shadow:0 0 0 2px var(--paper),-4px 6px 14px #0007;animation:arc .8s cubic-bezier(.2,.8,.3,1) backwards}
 @keyframes arc{from{transform:rotate(0)}}
 #f{position:relative;background:var(--deep);border-radius:50% 50% 0 0/26px 26px 0 0;padding-block:34px 36px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));box-shadow:0 -8px 22px #0006}
 #f .in{max-width:640px;display:grid;gap:14px}#f label{font:600 clamp(29px,7.4vw,42px)/1.05 'Grenze Gotisch',serif;text-align:center;text-wrap:balance}
@@ -213,11 +213,18 @@ $('ops').replaceChildren(...SP.flatMap((s,i)=>{if((s[4]==='L')!==L)return[];cons
 $('suit').innerHTML=[...new Set(D.map(c=>c.g))].map(g=>`<option>${g}</option>`).join('');
 if(ls('tarot-b')===22)$('b22').checked=true;
 const pic=(ids,st)=>ids.map((k,i)=>`<img src="cartas/inicio/${k}.webp" alt="" style="--a:${(i-(ids.length-1)/2)*st}deg">`).join('');
-$('arc').innerHTML=pic(['lenormand-24-coracao', '19-o-sol', '02-a-sacerdotisa', '10-a-roda-da-fortuna', '01-o-mago', '18-a-lua', 'lenormand-07-serpente'],10);$('goT').firstElementChild.innerHTML=pic(['09-o-eremita', '17-a-estrela', '00-o-louco'],14);$('goL').firstElementChild.innerHTML=pic(['lenormand-12-passaros', 'lenormand-01-cavaleiro', 'lenormand-03-navio'],14);
+$('arc').innerHTML=pic(['copas-01-as', 'lenormand-24-coracao', '19-o-sol', '02-a-sacerdotisa', '10-a-roda-da-fortuna', '01-o-mago', '18-a-lua', 'lenormand-07-serpente', 'paus-13-rainha'],10);$('goT').firstElementChild.innerHTML=pic(['09-o-eremita', '17-a-estrela', '00-o-louco'],14);$('goL').firstElementChild.innerHTML=pic(['lenormand-12-passaros', 'lenormand-01-cavaleiro', 'lenormand-03-navio'],14);
 $('f').onsubmit=e=>{e.preventDefault();const q=$('ask').value.trim();$('err').hidden=!!q;if(!q)return $('ask').focus();
 S={v:'set',q,p:e.submitter?.value||'T',s:1,got:[],deck:[]};setup()};
 function begin(n){const L=S.p==='L',a=(L?D.filter(c=>c.w):D.slice(0,($('b22').checked?22:78))).map(c=>c.id);if(!L)ls('tarot-b',a.length);for(let i=a.length-1;i;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}
 S={v:'pick',q:S.q,p:S.p,s:n,rev:!L&&$('rev').checked,got:[],deck:a.map(id=>({id,inv:!L&&$('rev').checked&&rnd(2)===1}))};fan();deal()}
+// Leque da tela inicial: acompanha o dedo com leveza e volta ao lugar
+{const A=$('arc');let id=null,x0=0,to=0,o=0,v=0,raf=0;
+const put=()=>A.style.setProperty('--o',o.toFixed(3)+'deg');
+const step=()=>{v=(v+(to-o)*(id===null?.045:.16))*(id===null?.86:.62);o+=v;if(id===null&&Math.abs(o)<.02&&Math.abs(v)<.02){o=v=0;raf=0;return put()}put();raf=requestAnimationFrame(step)};
+A.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;x0=e.clientX;to=o;A.setPointerCapture(id);A.style.cursor='grabbing';if(!raf&&!calm())raf=requestAnimationFrame(step)};
+A.onpointermove=e=>{if(e.pointerId!==id)return;to=12*Math.tanh((e.clientX-x0)/170);if(calm()){o=to;put()}};
+A.onpointerup=A.onpointercancel=e=>{if(e.pointerId!==id)return;id=null;to=0;A.style.cursor='';if(calm()){o=0;put()}}}
 $('bk1').onclick=()=>show('home');$('bk2').onclick=()=>{land();S.got=[];setup()};
 $('undo').onclick=undo;
 $('go').onclick=()=>{S.id=Date.now();H.unshift({id:S.id,q:S.q,s:S.s,d:new Date().toLocaleDateString('pt-BR'),got:S.got.map(g=>({...g}))});H=H.slice(0,20);ls('tarot-h',H);read()};
