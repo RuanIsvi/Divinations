@@ -49,7 +49,7 @@ textarea,select{width:100%;font-size:17px;background:var(--deep);border:1.5px so
 #ops{display:grid;gap:10px}@media(min-width:680px){#ops{grid-template-columns:1fr 1fr}}
 #ops button{border:0;border-radius:14px;background:var(--paper);color:var(--pen);display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:10px 14px;transition:transform .16s}#ops button:active{transform:scale(.98)}
 #ops svg{width:76px;height:64px}#ops b{display:block;font-size:19px;line-height:1.2;color:var(--red)}#ops span span{line-height:1.3;display:block}
-#bar{display:flex;gap:12px;align-items:center}#bar p{flex:1}
+#bar{display:flex;gap:8px;align-items:center}#bar button{padding-inline:16px}#bk2{margin-right:auto}#pq{margin-top:4px}#cut[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--pen);font-weight:700}#fan.busy{pointer-events:none}#fan.cut button:not(.gone){cursor:col-resize;box-shadow:0 0 0 1.5px var(--sky)}
 #combo{max-width:680px;margin:36px auto 0}#combo ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#combo li{background:var(--paper);color:var(--pen);border-radius:12px;padding:12px 16px}#combo li b{color:var(--red)}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:700;margin-bottom:6px;padding:0}
 .op{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--deep);cursor:pointer}
@@ -58,7 +58,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:700
 svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;object-fit:cover}
 #v-pick{padding-block:14px 24px}#v-pick .in{max-width:1180px}
 #pq{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;min-height:196px;padding-block:8px;margin-bottom:8px;box-shadow:0 10px 10px -10px #0009}
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;min-height:176px;padding-block:8px;margin-bottom:8px;box-shadow:0 10px 10px -10px #0009}
 @media(min-width:680px){#top{grid-template-columns:320px auto;justify-content:center;gap:48px}}
 #say{display:grid;gap:10px}#nx span{display:block;line-height:1.3}#nx b{display:block;font:600 clamp(26px,5vw,40px)/1.05 'Grenze Gotisch',serif;color:var(--sky);margin-block:2px 4px}
 #say .row{gap:8px}#say button{padding-inline:16px}
@@ -111,7 +111,7 @@ svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;objec
 <label class="ck"><input type="checkbox" id="rev" checked>Usar cartas invertidas</label></fieldset>
 <h3>Escolha a tiragem</h3><div id="ops"></div></div></section>
 <section class="band" id="low" hidden><div class="in"><h2>Leituras anteriores</h2><div id="hist"></div><p class="soft" style="margin-top:10px">Ficam guardadas só neste navegador.</p></div></section>
-<section class="band" id="v-pick" hidden><div class="in"><div id="bar"><button id="bk2">Voltar</button><p class="soft" id="pq"></p></div>
+<section class="band" id="v-pick" hidden><div class="in"><div id="bar"><button id="bk2">Voltar</button><button id="mix">Embaralhar</button><button id="cut" aria-pressed="false">Cortar</button></div><p class="soft" id="pq"></p>
 <div id="top"><div id="say"><div aria-live="polite" id="nx"></div><div class="row"><button class="main" id="go" hidden>Ver leitura</button><button id="undo">Desfazer</button></div></div><div id="slots" aria-hidden="true"></div></div>
 <div id="fan" role="group" aria-label="Baralho aberto, cartas viradas para baixo"></div></div></section>
 <section class="band" id="v-read" hidden><div class="in"><p class="soft">Sua pergunta</p><p id="q"></p><p class="soft" id="qs"></p><div id="rmap"></div><div class="row" style="justify-content:center;margin-top:18px"><button id="all">Revelar todas</button></div><div id="cards"></div><div id="combo" hidden><h2>Lendo em conjunto</h2><p class="soft" style="margin-top:8px">No Lenormand, cada carta completa a anterior, como palavras de uma frase.</p><ul></ul></div>
@@ -204,15 +204,27 @@ f.style.gridTemplateColumns=`repeat(${c},${Math.floor(w*10)/10}px)`;
 const m=geo(),u=Math.min((small?160:180)/m[1],(small?158:300)/m[0],56);$('slots').style.width=m[0]*u+'px';$('slots').style.height=m[1]*u+'px'}
 function deal(){if(calm())return;const f=$('fan').getBoundingClientRect(),x=f.left+f.width/2,y=f.top+40,n=S.deck.length;
 [...$('fan').children].forEach((b,i)=>{const q=b.getBoundingClientRect();b.animate([{transform:`translate(${x-q.left-q.width/2}px,${y-q.top-q.height/2}px) rotate(${i%2?10:-10}deg)`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:480,delay:i*420/n,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'})})}
+// Embaralhar e cortar mexem só nas cartas que ainda estão no baralho
+let cutting=false,note='',busyT=0;
+const rest=()=>{const g=new Set(S.got.map(x=>x.id)),B=[...$('fan').children];return S.deck.map((d,i)=>({d,b:B[i]})).filter(x=>!g.has(x.d.id))};
+const place=(L,n)=>L.forEach((x,i)=>{x.d.id=n[i].id;x.d.inv=n[i].inv;x.b.dataset.id=n[i].id});
+function piles(L,ms,frames){if(calm())return;const f=$('fan'),q=f.getBoundingClientRect(),cx=q.left+q.width/2,top=Math.max(q.top,$('top').getBoundingClientRect().bottom),cy=(top+Math.min(q.bottom,innerHeight))/2;
+f.classList.add('busy');clearTimeout(busyT);busyT=setTimeout(()=>f.classList.remove('busy'),ms+160);const P=L.map(x=>x.b.getBoundingClientRect());
+L.forEach((x,i)=>{const p=P[i],to=(dx,dy,ro)=>`translate(${cx-p.left-p.width/2+dx}px,${cy-p.top-p.height/2+dy}px) rotate(${ro}deg)`;x.b.animate([{transform:'none'},...frames(to,i,p.width),{transform:'none'}],{duration:ms,delay:i*140/L.length,easing:'ease-in-out'})})}
+function mix(){land();cutting=false;const L=rest(),n=L.map(x=>({id:x.d.id,inv:S.p!=='L'&&S.rev&&rnd(2)===1}));for(let i=n.length-1;i>0;i--){const j=rnd(i+1);[n[i],n[j]]=[n[j],n[i]]}
+place(L,n);note='Baralho embaralhado';pick();piles(L,1250,(to,i,w)=>{const s=i%2?1:-1,j=i%5-2;return[{transform:to(s*w*.9,j,s*5),offset:.28},{transform:to(0,j,j),offset:.42},{transform:to(-s*w*.9,j,-s*5),offset:.56},{transform:to(0,j,j),offset:.7}]})}
+function cutAt(b){const L=rest(),k=Math.min(L.findIndex(x=>x.b===b)+1,L.length-1),n=L.map(x=>({...x.d}));cutting=false;if(k<1)return pick();
+place(L,[...n.slice(k),...n.slice(0,k)]);note='Corte feito';pick();piles(L,1150,(to,i,w)=>{const s=i<k?-1:1,j=i%4-1.5;return[{transform:to(s*w*1.1,j,0),offset:.32},{transform:to(s*w*1.1,j-(i<k?0:w*.9),0),offset:.46},{transform:to(0,j,0),offset:.66}]})}
 function pick(){if(S.v!=='pick'||$('v-pick').hidden)show('pick');const p=SP[S.s][2],n=S.got.length,left=p.length-n,x=p[n];$('pq').textContent=S.q;
-$('nx').innerHTML=x?`<span class="soft">Carta ${n+1} de ${p.length}</span><b>${x[0]}</b><span>${x[1]}</span>`:'<b>Cartas na mesa</b>';
+$('cut').setAttribute('aria-pressed',cutting);$('cut').textContent=cutting?'Cancelar':'Cortar';$('mix').disabled=$('cut').disabled=!left;$('fan').classList.toggle('cut',cutting);
+$('nx').innerHTML=cutting?'<b>Onde cortar?</b><span>Toque na carta em que quer dividir o baralho.</span>':x?`<span class="soft">${note||`Carta ${n+1} de ${p.length}`}</span><b>${x[0]}</b><span>${x[1]}</span>`:'<b>Cartas na mesa</b>';
 if(!calm())$('nx').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});
 [...$('slots').children].forEach((e,i)=>{const on=i<n;if(on!==e.classList.contains('on')){e.classList.toggle('on',on);e.innerHTML=on?mini():''}e.classList.toggle('nx',i===n)});
-$('undo').disabled=!n;$('go').hidden=!!left;const got=new Set(S.got.map(g=>g.id));
+note='';$('undo').disabled=!n;$('go').hidden=!!left;const got=new Set(S.got.map(g=>g.id));
 [...$('fan').children].forEach(b=>{const g=got.has(b.dataset.id);b.classList.toggle('gone',g);b.disabled=g||!left})}
-function fan(){land();const m=geo();show('pick');
+function fan(){land();cutting=false;$('fan').classList.remove('busy');const m=geo();show('pick');
 $('slots').replaceChildren(...m[2].map((c,i)=>{const e=document.createElement('div');e.style.cssText=`left:${(c[0]-.5)/m[0]*100}%;top:${(c[1]-.833)/m[1]*100}%;width:${100/m[0]}%;transform:rotate(${m[3][i]||0}deg)`;return e}));
-$('fan').replaceChildren(...S.deck.map((d,i)=>{const b=document.createElement('button');b.innerHTML=mini();b.dataset.id=d.id;b.setAttribute('aria-label','Carta '+(i+1)+' do baralho');b.onclick=e=>draw(b,d,e.detail===0);return b}));pick();fit()}
+$('fan').replaceChildren(...S.deck.map((d,i)=>{const b=document.createElement('button');b.innerHTML=mini();b.dataset.id=d.id;b.setAttribute('aria-label','Carta '+(i+1)+' do baralho');b.onclick=e=>cutting?cutAt(b):draw(b,d,e.detail===0);return b}));pick();fit()}
 addEventListener('resize',()=>{if(S.v==='pick'){land();fit()}});
 function combo(){const L=SP[S.s][4]==='L';$('combo').hidden=!(L&&S.got.every(g=>g.st));if($('combo').hidden)return;
 const c=S.got.map(g=>by(g.id)),w=c.length===9?3:c.length,up=t=>t[0].toUpperCase()+t.slice(1);
@@ -247,7 +259,7 @@ A.onpointerup=e=>{if(e.pointerType!=='mouse')off();on=false};A.onpointercancel=A
 // uma passada de mão ao abrir o app
 if(!calm())setTimeout(()=>{if(tk||S.v!=='home')return;f=tf=1;tk=1;go();auto=setInterval(()=>{tf+=.16;if(tf>G-1){clearInterval(auto);tk=0}},32)},950)}
 $('bk1').onclick=()=>show('home');$('bk2').onclick=()=>{land();S.got=[];setup()};
-$('undo').onclick=undo;
+$('undo').onclick=()=>{cutting=false;undo()};$('mix').onclick=mix;$('cut').onclick=()=>{land();cutting=!cutting;pick()};
 $('go').onclick=()=>{S.id=Date.now();H.unshift({id:S.id,q:S.q,s:S.s,d:new Date().toLocaleDateString('pt-BR'),got:S.got.map(g=>({...g}))});H=H.slice(0,20);ls('tarot-h',H);read()};
 $('all').onclick=()=>document.querySelectorAll('#cards button.c').forEach((b,i)=>S.got[i].st===0&&b.turn(1));
 $('new').onclick=()=>{$('ask').value='';show('home')};$('see').onclick=()=>{$('suit').value='Arcanos maiores';deck()};$('suit').onchange=deck;$('back').onclick=()=>show('home');
