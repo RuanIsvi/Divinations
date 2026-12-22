@@ -101,6 +101,18 @@ for f,g,k in(('temas-maiores.txt','Arcanos maiores',('al','alv','tb','tbv')),('t
 ls=open('geral.txt').read().strip().split('\n');assert len(ls)==len(C)
 for c,l in zip(C,ls):
     p=l.split('|');assert len(p)==3 and p[1].count(',')==4,(c['id'],p);c.update(ge=p[0],pc=p[1],co=p[2])
+# Número, elemento (F fogo, W água, A ar, E terra) e signo ou planeta (tradição Golden Dawn)
+MJ='A:urano A:mercurio W:lua E:venus F:aries E:touro A:gemeos W:cancer F:leao E:virgem F:jupiter A:libra W:netuno W:escorpiao F:sagitario E:capricornio F:marte A:aquario W:peixes F:sol F:plutao E:saturno'.split()
+# ordem dos signos: cartas 2-4, 5-7, 8-10 | rainha, cavaleiro, rei
+NP={'Paus':('F','aries leao sagitario','aries leao sagitario'),'Copas':('W','cancer escorpiao peixes','cancer escorpiao peixes'),'Espadas':('A','libra aquario gemeos','libra aquario gemeos'),'Ouros':('E','capricornio touro virgem','capricornio touro virgem')}
+# Lenormand: elemento pelo naipe da carta comum (copas água, ouros terra, espadas ar, paus fogo)
+LN='WEAWWFFEAEFEAFFWWWAAFEFWFEAWAAEWEEAF';assert len(LN)==36
+for i,c in enumerate(C):
+    if i<22:e,g=MJ[i].split(':');c.update(nu=c['k'],e=e,sg=g)
+    elif c['g']=='Lenormand':c.update(nu=str(c['k']),e=LN[c['k']-1],sg='')
+    else:
+        e,p,h=NP[c['g']];p=p.split();h=h.split();k=c['k']
+        c.update(nu=str(k),e=e,sg=' '.join(p) if k in(1,11) else p[(k-2)//3] if k<11 else h[{13:0,12:1,14:2}[k]])
 app=[{k:v for k,v in c.items() if k not in('a','u')} for c in C]
 gd=[{k:c[k] for k in('id','n','g','a')} for c in C]
 css=open('base.css').read()

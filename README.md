@@ -6,6 +6,7 @@ Webapp de práticas divinatórias em português: tarot e Lenormand. A pessoa esc
 - Tiragens de Lenormand: linha de três, linha de cinco e caixa de nove, com leitura das combinações
 - Baralho de tarot: só os 22 arcanos maiores ou as 78 cartas
 - Cada carta traz: significado geral, palavras-chave, amor, trabalho e dinheiro, conselho e invertida (`fonte/geral.txt` e `fonte/temas-*.txt`)
+- Ao virar, a carta mostra número, elemento e signo ou planeta (correspondências da Golden Dawn; no Lenormand, só número e elemento, pelo naipe tradicional)
 - As leituras anteriores ficam guardadas só no navegador de quem usa
 
 ## Arquivos

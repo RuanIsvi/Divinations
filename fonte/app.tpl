@@ -34,6 +34,10 @@ svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;objec
 .pos{text-align:center;margin-bottom:10px}.pos b{display:block;font-size:20px}
 .c{display:block;width:100%;aspect-ratio:3/5;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--paper);color:var(--pen);text-align:left;position:relative}
 .map .inv,.c .inv{transform:rotate(180deg)}
+.seals{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.seals span{background:#2c0a12;color:#fff6ea;border-radius:99px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 9px}
+.seals .num{min-width:36px;font-weight:700;font-size:17px;line-height:1}.seals svg{width:20px;height:20px;display:block;flex:none;overflow:visible}
+.txt .seals{position:static;margin-bottom:-4px}
 .c.open{aspect-ratio:auto;height:auto}
 .txt{padding:22px 20px;display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.45}
 .txt h3{font-size:32px;color:var(--red)}.txt .lead{font-size:19px;margin-top:-10px;line-height:1.3}.txt b{color:var(--red)}.txt .now{background:#cfeaf5;border-radius:10px;padding:10px 12px}
@@ -98,13 +102,22 @@ else if(c.w)b=`<rect width="300" height="500" fill="#a9dcf0"/>${rays(150,215,84,
 else{const[f,s]=P[c.g],n=c.k;b=`<rect width="300" height="500" fill="${f}"/>`;if(n===1||n>10){b+=rays(150,215,96,140,18,'#fff6ea')+`<circle cx="150" cy="215" r="98" fill="#fff6ea"/><g transform="translate(150 ${n>10?232:215}) scale(${n>10?1.8:2.6})">${s}</g>`;if(n>10)b+=`<path d="M112 168L106 124L130 142L150 112L170 142L194 124L188 168Z" fill="#5b0f1f"/>`}
 else{const r=Math.ceil(n/2),g=360/r;for(let i=0;i<n;i++){const y=48+g*(Math.floor(i/2)+.5),x=i===n-1&&n%2?150:i%2?212:88;b+=`<g transform="translate(${x} ${y}) scale(${r>4?1:1.25})">${s}</g>`}}}
 return wrap(b+`<rect y="418" width="300" height="82" fill="#fff6ea"/><text x="150" y="471" text-anchor="middle" font-size="${c.n.length>17?31:36}" fill="#2c0a12" font-family="'Grenze Gotisch',serif">${c.n}</text>`)};
+// Selos: número, elemento e signo (ou planeta)
+const EL={F:['Fogo','#ff5a50','M12 3L22 20H2Z'],W:['Água','#5fb0ff','M12 21L2 4H22Z'],A:['Ar','#ffd43b','M12 3L22 20H2ZM1 12H23'],E:['Terra','#55cf6e','M12 21L2 4H22ZM1 12H23']};
+const ci=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const SG={aries:['Áries','M12 21V9C12 4 9.5 3 7 3S3.5 5 4 8s2 3 3 2.5M12 9c0-5 2.5-6 5-6s3.5 2 3 5-2 3-3 2.5'],touro:['Touro',ci(12,15,6)+'M4 3c1 5 4 6 8 6s7-1 8-6'],gemeos:['Gêmeos','M4 3c5 3 11 3 16 0M4 21c5-3 11-3 16 0M9 5v14M15 5v14'],cancer:['Câncer',ci(7,9,3)+ci(17,15,3)+'M4 9C5 4 14 3 21 7M20 15c-1 5-10 6-17 2'],leao:['Leão',ci(7,14,3)+'M9.5 12C8 8 8 3 13 3s6 5 4 9-3 8 0 9 3-1 3-2'],virgem:['Virgem','M3 5c2 0 2 1 2 3v10M5 8c0-4 5-4 5 0v10M10 8c0-4 5-4 5 0v9c0 2 2 4 5 4M15 10c2-3 6-2 5 2s-5 6-8 8'],libra:['Libra','M3 20h18M3 15h6c-3-2-4-4-4-6a7 7 0 0 1 14 0c0 2-1 4-4 6h6'],escorpiao:['Escorpião','M3 5c2 0 2 1 2 3v10M5 8c0-4 5-4 5 0v10M10 8c0-4 5-4 5 0v9c0 2 1 3 3 3h3M18.5 17.5L21 20l-2.5 2.5'],sagitario:['Sagitário','M4 20L20 4M11 4h9v9M6 11l7 7'],capricornio:['Capricórnio','M3 4c3 0 3 3 3 6v6M6 9c0-6 6-6 6 0v7c0 3-1 5-4 5M12 15a3.5 3.5 0 1 1 3.5 3.5C13.5 18.5 12 17 12 15'],aquario:['Aquário','M3 10l3.5-3 3.5 3 3.5-3 3.5 3L20.500 7M3 17l3.500-3 3.500 3 3.500-3 3.500 3 3.500-3'],peixes:['Peixes','M5 3c4 5 4 13 0 18M19 3c-4 5-4 13 0 18M4 12h16'],
+mercurio:['Mercúrio',ci(12,10,4)+'M12 14v8M9 18h6M7 2c0 5 10 5 10 0'],venus:['Vênus',ci(12,8,5)+'M12 13v9M8 18h8'],lua:['Lua','M15 3a9 9 0 1 0 0 18a11 11 0 0 1 0-18'],jupiter:['Júpiter','M5 6c2-4 8-3 7 2-1 4-4 6-8 8h16M16 4v17'],marte:['Marte',ci(10,14,6)+'M14.500 9.500L21 3M15 3h6v6'],sol:['Sol',ci(12,12,8)+ci(12,12,1)],saturno:['Saturno','M8 3v13M4.500 6h8M8 11c3-4 9-2 8 2-1 3-4 4-2 7 1 1 2 1 3 0'],urano:['Urano','M6 3v10M18 3v10M6 8h12M12 3v13'+ci(12,19,2.5)],netuno:['Netuno','M5 4v4c0 8 14 8 14 0V4M12 3v18M8 18h8'],plutao:['Plutão',ci(12,6,3)+'M5 5c0 10 14 10 14 0M12 12v9M8 17h8']};
+const ic=(d,f)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${f}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const sgs=c=>c.sg?c.sg.split(' '):[];
+const seals=c=>`<div class="seals"><span class="num">${c.nu}</span><span class="sy">${ic(EL[c.e][2],EL[c.e][1])}${sgs(c).map(k=>ic(SG[k][1],'#fff6ea')).join('')}</span></div>`;
+const spoken=c=>`, número ${c.nu}, elemento ${EL[c.e][0]}${c.sg?', '+sgs(c).map(k=>SG[k][0]).join(', '):''}`;
 // inv: undefined na galeria (mostra tudo), true ou false na leitura
 const text=(c,inv)=>{const g=inv===undefined,t=(h,x,k='')=>`<div class="${k}"><b>${h}</b><p>${x}</p></div>`,two=(a,b)=>g?a+(b?` <i>Invertida:</i> ${b}`:''):inv?b:a;
-return `<div class="txt"><h3>${c.n}</h3><p class="lead">${c.r}</p>${inv?t('Nesta leitura, invertida',c.v,'now'):''}${t('Significado geral',c.ge)}<div><b>Palavras-chave</b><ul>${c.pc.split(', ').map(k=>`<li>${k}</li>`).join('')}</ul></div>${t('No amor',two(c.al,c.alv))}${t('No trabalho e no dinheiro',two(c.tb,c.tbv))}${t('Conselho',c.co)}${g&&c.v?t('Quando sai invertida',c.v):''}${c.t?t('Naipe de '+c.g,'Fala de '+c.t+'.'):''}${c.m?t('Depois de outra carta',`Indica que algo vem ${c.m}.`):''}<small>Toque para ver a imagem</small></div>`};
+return `<div class="txt">${seals(c)}<h3>${c.n}</h3><p class="lead">${c.r}</p>${inv?t('Nesta leitura, invertida',c.v,'now'):''}${t('Significado geral',c.ge)}<div><b>Palavras-chave</b><ul>${c.pc.split(', ').map(k=>`<li>${k}</li>`).join('')}</ul></div>${t('No amor',two(c.al,c.alv))}${t('No trabalho e no dinheiro',two(c.tb,c.tbv))}${t('Conselho',c.co)}${g&&c.v?t('Quando sai invertida',c.v):''}${c.t?t('Naipe de '+c.g,'Fala de '+c.t+'.'):''}${c.m?t('Depois de outra carta',`Indica que algo vem ${c.m}.`):''}<small>Toque para ver a imagem</small></div>`};
 // estado: 0 fechada, 1 imagem, 2 significado
 function card(c,g,cap,save){const b=document.createElement('button');b.className='c';
-const draw=()=>{b.classList.toggle('open',g.st===2);b.innerHTML=g.st===0?back():g.st===1?`<div style="height:100%" class="${g.inv?'inv':''}">${face(c)}</div>`:text(c,g.inv);
-b.setAttribute('aria-label',g.st===0?'Virar carta':g.st===1?c.n+(g.inv?' invertida':'')+', ler significado':b.textContent);
+const draw=()=>{b.classList.toggle('open',g.st===2);b.innerHTML=g.st===0?back():g.st===1?`<div style="height:100%" class="${g.inv?'inv':''}">${face(c)}</div>${seals(c)}`:text(c,g.inv);
+b.setAttribute('aria-label',g.st===0?'Virar carta':g.st===1?c.n+(g.inv?' invertida':'')+spoken(c)+', ler significado':b.textContent);
 if(cap)cap.textContent=g.st===0?'Toque para virar':g.st===1?c.n+(g.inv?', invertida':'')+'. Toque para ler':c.n};
 const turn=st=>{const was=g.st;g.st=st;save&&save();if(was===2)setTimeout(()=>b.getBoundingClientRect().top<0&&b.scrollIntoView({block:'start'}),160);if(matchMedia('(prefers-reduced-motion:reduce)').matches||!b.animate)return draw();
 b.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:150,easing:'ease-in'}).onfinish=()=>{draw();b.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:190,easing:'ease-out'})}};
