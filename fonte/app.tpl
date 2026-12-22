@@ -53,6 +53,7 @@ svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;objec
 .seals span{background:#2c0a12;color:#fff6ea;border-radius:99px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 9px}
 .seals .num{min-width:36px;font-weight:700;font-size:17px;line-height:1}.seals svg{width:20px;height:20px;display:block;flex:none;overflow:visible}
 .txt .seals{position:static;margin-bottom:-4px}
+.txt .leg{margin-top:-8px;font-size:15px;color:#6d4a4a}
 .c.open{aspect-ratio:auto;height:auto}
 .txt{padding:22px 20px;display:flex;flex-direction:column;gap:16px;font-size:17px;line-height:1.45}
 .txt h3{font-size:32px;color:var(--red)}.txt .lead{font-size:19px;margin-top:-10px;line-height:1.3}.txt b{color:var(--red)}.txt .now{background:#cfeaf5;border-radius:10px;padding:10px 12px}
@@ -124,10 +125,11 @@ mercurio:['Mercúrio',ci(12,10,4)+'M12 14v8M9 18h6M7 2c0 5 10 5 10 0'],venus:['V
 const ic=(d,f)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${f}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const sgs=c=>c.sg?c.sg.split(' '):[];
 const seals=c=>`<div class="seals"><span class="num">${c.nu}</span><span class="sy">${ic(EL[c.e][2],EL[c.e][1])}${sgs(c).map(k=>ic(SG[k][1],'#fff6ea')).join('')}${c.pl?ic(SG[c.pl][1],'#dcbcff'):''}</span></div>`;
+const legend=c=>[EL[c.e][0],...sgs(c).map(k=>SG[k][0]),...(c.pl?[SG[c.pl][0]]:[])].join(', ');
 const spoken=c=>`, número ${c.nu}, elemento ${EL[c.e][0]}${c.sg?', '+sgs(c).map(k=>SG[k][0]).join(', '):''}${c.pl?', planeta '+SG[c.pl][0]:''}`;
 // inv: undefined na galeria (mostra tudo), true ou false na leitura
 const text=(c,inv)=>{const g=inv===undefined,t=(h,x,k='')=>`<div class="${k}"><b>${h}</b><p>${x}</p></div>`,two=(a,b)=>g?a+(b?` <i>Invertida:</i> ${b}`:''):inv?b:a;
-return `<div class="txt">${seals(c)}<h3>${c.n}</h3><p class="lead">${c.r}</p>${inv?t('Nesta leitura, invertida',c.v,'now'):''}${t('Significado geral',c.ge)}<div><b>Palavras-chave</b><ul>${c.pc.split(', ').map(k=>`<li>${k}</li>`).join('')}</ul></div>${t('No amor',two(c.al,c.alv))}${t('No trabalho e no dinheiro',two(c.tb,c.tbv))}${t('Conselho',c.co)}${g&&c.v?t('Quando sai invertida',c.v):''}${c.t?t('Naipe de '+c.g,'Fala de '+c.t+'.'):''}${c.m?t('Depois de outra carta',`Indica que algo vem ${c.m}.`):''}<small>Toque para ver a imagem</small></div>`};
+return `<div class="txt">${seals(c)}<h3>${c.n}</h3><p class="lead">${c.r}</p><p class="leg">${legend(c)}</p>${inv?t('Nesta leitura, invertida',c.v,'now'):''}${t('Significado geral',c.ge)}<div><b>Palavras-chave</b><ul>${c.pc.split(', ').map(k=>`<li>${k}</li>`).join('')}</ul></div>${t('No amor',two(c.al,c.alv))}${t('No trabalho e no dinheiro',two(c.tb,c.tbv))}${t('Conselho',c.co)}${g&&c.v?t('Quando sai invertida',c.v):''}${c.t?t('Naipe de '+c.g,'Fala de '+c.t+'.'):''}${c.m?t('Depois de outra carta',`Indica que algo vem ${c.m}.`):''}<small>Toque para ver a imagem</small></div>`};
 // estado: 0 fechada, 1 imagem, 2 significado
 function card(c,g,cap,save){const b=document.createElement('button');b.className='c';
 const draw=()=>{b.classList.toggle('open',g.st===2);b.innerHTML=g.st===0?back():g.st===1?`<div style="height:100%" class="${g.inv?'inv':''}">${face(c)}</div>${seals(c)}`:text(c,g.inv);
