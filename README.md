@@ -22,4 +22,4 @@ O nome de cada arte é o código da carta, como `00-o-louco` ou `copas-01-as`.
 
 ## Artes
 
-22 arcanos maiores e o verso prontos. Os 56 arcanos menores e as 36 cartas Lenormand usam desenhos provisórios.
+22 arcanos maiores, o naipe de Copas e o verso prontos. Os naipes de Ouros, Espadas e Paus e as 36 cartas Lenormand usam desenhos provisórios.
