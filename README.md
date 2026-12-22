@@ -1,9 +1,10 @@
 # Divinations
 
-Webapp de leitura de tarot em português. A pessoa escreve uma pergunta, escolhe a tiragem e o baralho, puxa as cartas e vira cada uma para ler o que representa e o que pode significar.
+Webapp de práticas divinatórias em português: tarot e Lenormand. A pessoa escreve uma pergunta, escolhe a tiragem e o baralho, puxa as cartas e vira cada uma para ler o que representa e o que pode significar.
 
-- Tiragens: uma carta, três cartas, cinco cartas, Mão de Éris, Arco de Diana e Cruz Celta
-- Baralho: só os 22 arcanos maiores ou as 78 cartas
+- Tiragens de tarot: uma carta, três cartas, cinco cartas, Mão de Éris, Arco de Diana e Cruz Celta
+- Tiragens de Lenormand: linha de três, linha de cinco e caixa de nove, com leitura das combinações
+- Baralho de tarot: só os 22 arcanos maiores ou as 78 cartas
 - As leituras anteriores ficam guardadas só no navegador de quem usa
 
 ## Arquivos
@@ -21,4 +22,4 @@ O nome de cada arte é o código da carta, como `00-o-louco` ou `copas-01-as`.
 
 ## Artes
 
-22 arcanos maiores e o verso prontos. Os 56 arcanos menores usam desenhos provisórios.
+22 arcanos maiores e o verso prontos. Os 56 arcanos menores e as 36 cartas Lenormand usam desenhos provisórios.

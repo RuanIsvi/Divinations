@@ -90,7 +90,10 @@ for s,(t,x) in S.items():
     ls=x.split('\n');assert len(ls)==14,s
     for i,l in enumerate(ls):
         r,u,v,a=l.split('|');C.append(dict(id=f'{sl(s)}-{i+1:02d}-{sl(N[i])}',n=f'{N[i]} de {s}',g=s,k=i+1,r=r,u=u,v=v,a=a,t=t))
-assert len({c['id'] for c in C})==78
+ls=open('lenormand.txt').read().strip().split('\n');assert len(ls)==36
+for i,l in enumerate(ls):
+    n,r,u,w,m,a=l.split('|');C.append(dict(id=f'lenormand-{i+1:02d}-{sl(n)}',n=n,g='Lenormand',k=i+1,r=r,u=u,w=w,m=m,a=a))
+assert len({c['id'] for c in C})==114
 app=[{k:v for k,v in c.items() if k!='a'} for c in C]
 gd=[{k:c[k] for k in('id','n','g','a')} for c in C]
 css=open('base.css').read()
@@ -98,7 +101,7 @@ import glob,os
 art={os.path.basename(p)[:-5]:'cartas/'+os.path.basename(p) for p in sorted(glob.glob('../cartas/*.webp'))}
 assert set(art)<={c['id'] for c in C}|{'verso'}
 for f,d in(('app',app),('guia',gd)):
-    h=open(f+'.tpl').read().replace('/*CSS*/',css).replace('/*ART*/',json.dumps(art)).replace('/*DATA*/',json.dumps(d,ensure_ascii=False,separators=(',',':')))
+    h=open(f+'.tpl').read().replace('/*CSS*/',css).replace('/*ART*/',json.dumps(art)).replace('/*READY*/',json.dumps(list(art))).replace('/*DATA*/',json.dumps(d,ensure_ascii=False,separators=(',',':')))
     open({'app':'tarot.html','guia':'guia-de-artes.html'}[f],'w').write(h)
 
 # index.html: versão completa para publicar em qualquer hospedagem
