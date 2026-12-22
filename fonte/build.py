@@ -98,7 +98,10 @@ for f,g,k in(('temas-maiores.txt','Arcanos maiores',('al','alv','tb','tbv')),('t
     ls=open(f).read().strip().split('\n');cs=[c for c in C if (c['g']==g if g else c['g'] in S)];assert len(ls)==len(cs),f
     for c,l in zip(cs,ls):
         p=l.split('|');assert len(p)==len(k),(c['id'],len(p));c.update(zip(k,p))
-app=[{k:v for k,v in c.items() if k!='a'} for c in C]
+ls=open('geral.txt').read().strip().split('\n');assert len(ls)==len(C)
+for c,l in zip(C,ls):
+    p=l.split('|');assert len(p)==3 and p[1].count(',')==4,(c['id'],p);c.update(ge=p[0],pc=p[1],co=p[2])
+app=[{k:v for k,v in c.items() if k not in('a','u')} for c in C]
 gd=[{k:c[k] for k in('id','n','g','a')} for c in C]
 css=open('base.css').read()
 import glob,os
