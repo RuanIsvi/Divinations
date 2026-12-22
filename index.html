@@ -98,7 +98,9 @@ svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;objec
 .fly{position:fixed;z-index:9;pointer-events:none;will-change:transform;border-radius:4px;box-shadow:0 10px 20px #0008}
 #rmap{margin-top:24px}#cards>div{scroll-margin-top:20px}
 #v-home{position:relative}#gear{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(10px,env(safe-area-inset-right,0px));width:44px;height:44px;padding:0;border:0;display:grid;place-items:center}
-#v-home h1{margin-top:28px}#hi{text-align:center;display:grid;gap:4px}#oi{font-size:19px;color:var(--soft)}#f #fr{overflow-wrap:anywhere}
+#v-home h1{margin-top:28px}#hi{text-align:center;display:grid;gap:4px}#oi{font-size:19px;color:var(--soft)}#inv1,#inv2{display:flex;justify-content:center;gap:8px;margin-block:4px 8px}#inv1{gap:0}#invA{border:0;padding:8px 4px 8px 12px;color:var(--sky);font-weight:700;text-decoration:underline;text-underline-offset:4px}#invX{border:0;width:44px;padding:0;font-size:24px;line-height:1;color:var(--soft)}
+#invN{flex:1;max-width:260px;min-height:46px;font-size:17px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--soft);background:var(--paper);color:var(--pen)}
+#f #fr{overflow-wrap:anywhere}
 #v-cfg .in{max-width:640px;display:grid;gap:18px}#v-cfg .in>button{justify-self:start}#v-cfg h2{font-size:clamp(42px,11vw,64px)}#v-cfg h3{font-size:30px}
 .box{background:var(--deep);border-radius:16px;padding:18px;display:grid;gap:12px}.box legend{float:left;width:100%;margin:0}.box .op{background:var(--bg)}.box .op:has(:checked){background:var(--ink)}
 #nome{width:100%;min-height:50px;font-size:19px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--soft);background:var(--paper);color:var(--pen)}
@@ -115,7 +117,7 @@ svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;objec
 <body>
 <main>
 <section id="v-home"><button id="gear" aria-label="Configurações"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 5V2M12 22v-3M5 12H2M22 12h-3M7 7L5 5M19 19l-2-2M17 7l2-2M5 19l2-2"/></svg></button><h1>Divinations</h1><div id="arc" aria-hidden="true"></div>
-<form id="f"><div class="in"><div id="hi"><p id="oi"></p><label for="ask" id="fr">Qual sua pergunta para as cartas?</label></div>
+<form id="f"><div class="in"><div id="hi"><p id="oi"></p><div id="inv" hidden><div id="inv1"><button type="button" id="invA">Como podemos te chamar?</button><button type="button" id="invX" aria-label="Dispensar">×</button></div><div id="inv2" hidden><input id="invN" type="text" maxlength="24" aria-label="Seu nome" placeholder="Seu nome" autocomplete="given-name" autocapitalize="words" enterkeyhint="done"><button type="button" class="main" id="invS">Salvar</button></div></div><label for="ask" id="fr">Qual sua pergunta para as cartas?</label></div>
 <textarea id="ask" rows="3" maxlength="300" aria-describedby="err"></textarea><p id="err" role="alert" hidden>Escreva sua pergunta para continuar.</p>
 <div class="two"><button class="deck" id="goT" value="T"><span class="tr" aria-hidden="true"></span><b>Tarot</b></button><button class="deck" id="goL" value="L"><span class="tr" aria-hidden="true"></span><b>Lenormand</b></button></div>
 <button type="button" id="see">Conhecer as cartas</button></div></form></section>
@@ -191,7 +193,7 @@ b.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:150,easing
 b.onclick=e=>{const y=e.target.closest('.sy');y?names(y):turn(g.st===1?2:1)};b.turn=turn;draw();return b}
 // Configurações: nome, tema e uso sem internet
 let cfg={nome:'',tom:'escuro',...(ls('dv-cfg')||{})},lastF='';
-const greet=()=>{const h=new Date().getHours(),n=cfg.nome.trim();$('oi').textContent=h<5?'Boa madrugada':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+const greet=()=>{$('inv').hidden=!!cfg.nome.trim()||!!cfg.dispensou;const h=new Date().getHours(),n=cfg.nome.trim();$('oi').textContent=h<5?'Boa madrugada':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
 const F=n?[`${n}, qual sua pergunta para as cartas?`,`${n}, vamos para a próxima leitura?`,`O que você quer saber hoje, ${n}?`,`${n}, o que as cartas podem esclarecer?`,`Pense na sua pergunta, ${n}.`,`Que bom ver você, ${n}. Qual é a dúvida?`]:['Qual sua pergunta para as cartas?','O que você quer saber hoje?','Vamos para a próxima leitura?'],P=F.filter(x=>x!==lastF);
 $('fr').textContent=lastF=lastF?P[rnd(P.length)]:F[0]};
 const theme=()=>{const c=cfg.tom==='claro',m=document.querySelector('meta[name=theme-color]');if(c)document.documentElement.dataset.tom='claro';else delete document.documentElement.dataset.tom;if(m)m.content=c?'#cde6f1':'#5b0f1f'};
@@ -310,6 +312,10 @@ if(tk||to||raf)go()};
 // iPhone: o sensor só responde depois de um toque e da permissão da pessoa
 const DO=window.DeviceOrientationEvent;if(DO&&!calm()){addEventListener('deviceorientation',tilt);
 if(DO.requestPermission){DO.requestPermission().catch(()=>{});A.addEventListener('touchend',()=>{if(alive||ls('tarot-m')==='nao')return;DO.requestPermission().then(p=>{if(p==='denied')ls('tarot-m','nao')}).catch(()=>{})})}}}
+$('invA').onclick=()=>{$('inv1').hidden=true;$('inv2').hidden=false;$('invN').focus()};
+$('invX').onclick=()=>{cfg.dispensou=true;ls('dv-cfg',cfg);$('inv').hidden=true};
+$('invS').onclick=()=>{const n=$('invN').value.trim();if(!n)return $('invN').focus();cfg.nome=n;ls('dv-cfg',cfg);lastF='';greet();$('invN').blur()};
+$('invN').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('invS').click()}};
 $('gear').onclick=config;$('bk3').onclick=()=>show('home');$('dl').onclick=download;$('rm').onclick=wipe;
 $('nome').oninput=()=>{cfg.nome=$('nome').value;ls('dv-cfg',cfg)};$('nome').onkeydown=e=>{if(e.key==='Enter')$('nome').blur()};
 $('tomE').onchange=$('tomC').onchange=()=>{cfg.tom=$('tomC').checked?'claro':'escuro';ls('dv-cfg',cfg);theme()};theme();
