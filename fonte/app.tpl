@@ -52,7 +52,7 @@ svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;objec
 <label><b>Sua pergunta</b><textarea id="ask" rows="3" maxlength="300" placeholder="Ex.: O que preciso enxergar sobre meu trabalho?"></textarea></label>
 <fieldset><legend>Prática</legend><div class="two"><label class="op"><input type="radio" name="p" id="pT" value="T" checked><b>Tarot</b></label><label class="op"><input type="radio" name="p" id="pL" value="L"><b>Lenormand</b></label></div><p class="soft" id="pd"></p></fieldset>
 <fieldset><legend>Tiragem</legend><div id="ops" style="display:grid;gap:8px"></div></fieldset>
-<fieldset id="fb"><legend>Baralho</legend><label class="op"><input type="radio" name="b" id="b22" value="22" checked><span><b style="display:inline;margin:0">Só arcanos maiores</b>: 22 cartas, os grandes temas</span></label><label class="op"><input type="radio" name="b" id="b78" value="78"><span><b style="display:inline;margin:0">Maiores e menores</b>: 78 cartas, com detalhes do dia a dia</span></label></fieldset>
+<fieldset id="fb"><legend>Baralho</legend><label class="op"><input type="radio" name="b" id="b22" value="22"><span><b style="display:inline;margin:0">Só arcanos maiores</b>: 22 cartas, os grandes temas</span></label><label class="op"><input type="radio" name="b" id="b78" value="78" checked><span><b style="display:inline;margin:0">Maiores e menores</b>: 78 cartas, com detalhes do dia a dia</span></label></fieldset>
 <label class="ck" id="fr"><input type="checkbox" id="rev" checked>Usar cartas invertidas</label>
 <p id="err" role="alert" class="soft" hidden>Escreva sua pergunta para começar.</p>
 <div class="row"><button class="main">Embaralhar</button><button type="button" id="see">Conhecer as cartas</button></div></form>
@@ -154,7 +154,7 @@ function prac(){const L=$('pL').checked;$('fb').hidden=$('fr').hidden=L;$('pd').
 $('ops').innerHTML=SP.map((s,i)=>(s[4]==='L')===L?`<label class="op"><input type="radio" name="s" id="s${i}" value="${i}" ${i===(L?6:1)?'checked':''}><span><b style="display:inline;margin:0">${s[0]}</b>: ${s[1]}</span></label>`:'').join('')}
 if(ls('tarot-p')==='L')$('pL').checked=true;prac();$('pT').onchange=$('pL').onchange=prac;
 $('suit').innerHTML=[...new Set(D.map(c=>c.g))].map(g=>`<option>${g}</option>`).join('');
-if(ls('tarot-b')===78)$('b78').checked=true;
+if(ls('tarot-b')===22)$('b22').checked=true;
 $('hero').innerHTML=back()+face(by('00-o-louco'))+back();
 $('f').onsubmit=e=>{e.preventDefault();const q=$('ask').value.trim();$('err').hidden=!!q;if(!q)return $('ask').focus();
 const L=$('pL').checked,a=(L?D.filter(c=>c.w):D.slice(0,+$('f').elements.b.value)).map(c=>c.id);ls('tarot-p',L?'L':'T');if(!L)ls('tarot-b',a.length);for(let i=a.length-1;i;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}
