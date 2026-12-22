@@ -94,6 +94,10 @@ ls=open('lenormand.txt').read().strip().split('\n');assert len(ls)==36
 for i,l in enumerate(ls):
     n,r,u,w,m,a=l.split('|');C.append(dict(id=f'lenormand-{i+1:02d}-{sl(n)}',n=n,g='Lenormand',k=i+1,r=r,u=u,w=w,m=m,a=a))
 assert len({c['id'] for c in C})==114
+for f,g,k in(('temas-maiores.txt','Arcanos maiores',('al','alv','tb','tbv')),('temas-lenormand.txt','Lenormand',('al','tb'))):
+    ls=open(f).read().strip().split('\n');cs=[c for c in C if c['g']==g];assert len(ls)==len(cs),f
+    for c,l in zip(cs,ls):
+        p=l.split('|');assert len(p)==len(k),(c['id'],len(p));c.update(zip(k,p))
 app=[{k:v for k,v in c.items() if k!='a'} for c in C]
 gd=[{k:c[k] for k in('id','n','g','a')} for c in C]
 css=open('base.css').read()

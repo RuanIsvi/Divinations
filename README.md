@@ -5,6 +5,7 @@ Webapp de práticas divinatórias em português: tarot e Lenormand. A pessoa esc
 - Tiragens de tarot: uma carta, três cartas, cinco cartas, Mão de Éris, Arco de Diana e Cruz Celta
 - Tiragens de Lenormand: linha de três, linha de cinco e caixa de nove, com leitura das combinações
 - Baralho de tarot: só os 22 arcanos maiores ou as 78 cartas
+- Temas: geral, amor e trabalho. Os 22 arcanos maiores e o Lenormand têm texto próprio por tema (`fonte/temas-*.txt`); os arcanos menores ainda usam o texto geral
 - As leituras anteriores ficam guardadas só no navegador de quem usa
 
 ## Arquivos

@@ -1,10 +1,10 @@
 <title>Divinations</title>
-<meta name="claude:search" content="Aplicativo de tarot e Lenormand em português. A pessoa escreve uma pergunta, escolhe cartas de um baralho aberto em linhas e colunas, viradas para baixo, só com os 22 arcanos maiores ou com as 78 cartas, e vira cada uma para ver o que representa e o que pode significar. Tiragens de uma, três e cinco cartas, Mão de Éris, Arco de Diana, Cruz Celta e, no Lenormand, linhas e caixa de nove. Mesa vinho com cartas ilustradas. Também: tiragem de cartas, oráculo, tarô online.">
+<meta name="claude:search" content="Aplicativo de tarot e Lenormand em português. A pessoa escreve uma pergunta, escolhe o tema (geral, amor ou trabalho), escolhe cartas de um baralho aberto em linhas e colunas, viradas para baixo, só com os 22 arcanos maiores ou com as 78 cartas, e vira cada uma para ver o que representa e o que pode significar. Tiragens de uma, três e cinco cartas, Mão de Éris, Arco de Diana, Cruz Celta e, no Lenormand, linhas e caixa de nove. Mesa vinho com cartas ilustradas. Também: tiragem de cartas, oráculo, tarô online.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze+Gotisch:wght@600&display=swap">
 <style>/*CSS*/
 #v-home{overflow:clip}#home{display:grid;gap:28px}@media(min-width:680px){#home{grid-template-columns:1.1fr 1fr;align-items:center}}
-#brand{font:600 26px/1 'Grenze Gotisch',serif;color:var(--sky)}form h1{margin-top:-8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.op b{margin:0!important}#combo{max-width:680px;margin:36px auto 0}#combo ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#combo li{background:var(--paper);color:var(--pen);border-radius:12px;padding:12px 16px}#combo li b{color:var(--red)}
+#brand{font:600 26px/1 'Grenze Gotisch',serif;color:var(--sky)}form h1{margin-top:-8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.op b{margin:0!important}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri .op{position:relative;justify-content:center;padding-inline:6px}.tri input{position:absolute;opacity:0}.tri .op:has(:focus-visible){outline:3px solid var(--sky);outline-offset:3px}#combo{max-width:680px;margin:36px auto 0}#combo ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#combo li{background:var(--paper);color:var(--pen);border-radius:12px;padding:12px 16px}#combo li b{color:var(--red)}
 form{display:grid;gap:16px}label b{display:block;margin-bottom:6px}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:700;margin-bottom:6px;padding:0}
 .op{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--deep);cursor:pointer}
@@ -50,6 +50,7 @@ svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;objec
 <section class="band" id="v-home"><div class="in" id="home">
 <form id="f"><p id="brand">Divinations</p><h1>O que você quer perguntar às cartas?</h1>
 <label><b>Sua pergunta</b><textarea id="ask" rows="3" maxlength="300" placeholder="Ex.: O que preciso enxergar sobre meu trabalho?"></textarea></label>
+<fieldset><legend>Tema da pergunta</legend><div class="tri"><label class="op"><input type="radio" name="t" id="tG" value="G" checked><b>Geral</b></label><label class="op"><input type="radio" name="t" id="tA" value="A"><b>Amor</b></label><label class="op"><input type="radio" name="t" id="tT" value="T"><b>Trabalho</b></label></div></fieldset>
 <fieldset><legend>Prática</legend><div class="two"><label class="op"><input type="radio" name="p" id="pT" value="T" checked><b>Tarot</b></label><label class="op"><input type="radio" name="p" id="pL" value="L"><b>Lenormand</b></label></div><p class="soft" id="pd"></p></fieldset>
 <fieldset><legend>Tiragem</legend><div id="ops" style="display:grid;gap:8px"></div></fieldset>
 <fieldset id="fb"><legend>Baralho</legend><label class="op"><input type="radio" name="b" id="b22" value="22"><span><b style="display:inline;margin:0">Só arcanos maiores</b>: 22 cartas, os grandes temas</span></label><label class="op"><input type="radio" name="b" id="b78" value="78" checked><span><b style="display:inline;margin:0">Maiores e menores</b>: 78 cartas, com detalhes do dia a dia</span></label></fieldset>
@@ -96,7 +97,9 @@ else if(c.w)b=`<rect width="300" height="500" fill="#a9dcf0"/>${rays(150,215,84,
 else{const[f,s]=P[c.g],n=c.k;b=`<rect width="300" height="500" fill="${f}"/>`;if(n===1||n>10){b+=rays(150,215,96,140,18,'#fff6ea')+`<circle cx="150" cy="215" r="98" fill="#fff6ea"/><g transform="translate(150 ${n>10?232:215}) scale(${n>10?1.8:2.6})">${s}</g>`;if(n>10)b+=`<path d="M112 168L106 124L130 142L150 112L170 142L194 124L188 168Z" fill="#5b0f1f"/>`}
 else{const r=Math.ceil(n/2),g=360/r;for(let i=0;i<n;i++){const y=48+g*(Math.floor(i/2)+.5),x=i===n-1&&n%2?150:i%2?212:88;b+=`<g transform="translate(${x} ${y}) scale(${r>4?1:1.25})">${s}</g>`}}}
 return wrap(b+`<rect y="418" width="300" height="82" fill="#fff6ea"/><text x="150" y="471" text-anchor="middle" font-size="${c.n.length>17?31:36}" fill="#2c0a12" font-family="'Grenze Gotisch',serif">${c.n}</text>`)};
-const text=(c,inv)=>`<div class="txt"><h3>${c.n}</h3><p><b>O que representa</b><br>${c.r}${c.t?` Naipe de ${c.g}: ${c.t}.`:''}</p>${inv===undefined?`<p><b>O que pode significar</b><br>${c.u}</p>${c.v?`<p><b>Invertida</b><br>${c.v}</p>`:''}`:`<p class="now"><b>O que pode significar${inv?' (invertida)':''}</b><br>${inv?c.v:c.u}</p>`}${c.m?`<p><b>Depois de outra carta</b><br>Indica que algo vem ${c.m}.</p>`:''}<small>Toque para ver a imagem</small></div>`;
+const TN={A:'no amor',T:'no trabalho'},tema=(c,inv)=>{const k={A:'al',T:'tb'}[S.t];return k&&c[k]?{h:TN[S.t],x:inv?c[k+'v']:c[k]}:{h:'',x:inv?c.v:c.u}};
+const more=c=>c.al?`<p><b>No amor</b><br>${c.al}${c.alv?` <i>Invertida:</i> ${c.alv}`:''}</p><p><b>No trabalho</b><br>${c.tb}${c.tbv?` <i>Invertida:</i> ${c.tbv}`:''}</p>`:'';
+const text=(c,inv)=>`<div class="txt"><h3>${c.n}</h3><p><b>O que representa</b><br>${c.r}${c.t?` Naipe de ${c.g}: ${c.t}.`:''}</p>${inv===undefined?`<p><b>O que pode significar</b><br>${c.u}</p>${c.v?`<p><b>Invertida</b><br>${c.v}</p>`:''}${more(c)}`:`<p class="now"><b>O que pode significar${tema(c,inv).h&&' '+tema(c,inv).h}${inv?' (invertida)':''}</b><br>${tema(c,inv).x}</p>`}${c.m?`<p><b>Depois de outra carta</b><br>Indica que algo vem ${c.m}.</p>`:''}<small>Toque para ver a imagem</small></div>`;
 // estado: 0 fechada, 1 imagem, 2 significado
 function card(c,g,cap,save){const b=document.createElement('button');b.className='c';
 const draw=()=>{b.innerHTML=g.st===0?back():g.st===1?`<div style="height:100%" class="${g.inv?'inv':''}">${face(c)}</div>`:text(c,g.inv);
@@ -106,7 +109,7 @@ const turn=st=>{g.st=st;save&&save();if(matchMedia('(prefers-reduced-motion:redu
 b.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:150,easing:'ease-in'}).onfinish=()=>{draw();b.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:190,easing:'ease-out'})}};
 b.onclick=()=>turn(g.st===1?2:1);b.turn=turn;draw();return b}
 function show(v){if(v!=='pick')land();S.v=v;V.forEach(x=>$('v-'+x).hidden=x!==v);hist();scrollTo(0,0)}
-function hist(){$('low').hidden=S.v!=='home'||!H.length;$('hist').replaceChildren(...H.map((h,i)=>{const d=document.createElement('div'),o=document.createElement('button'),x=document.createElement('button');o.className='o';o.textContent=h.d+', '+SP[h.s][0]+': '+h.q;x.textContent='Apagar';o.onclick=()=>{S={...S,q:h.q,s:h.s,got:h.got.map(g=>({...g})),id:h.id};read()};x.onclick=()=>{H.splice(i,1);ls('tarot-h',H);hist()};d.append(o,x);return d}))}
+function hist(){$('low').hidden=S.v!=='home'||!H.length;$('hist').replaceChildren(...H.map((h,i)=>{const d=document.createElement('div'),o=document.createElement('button'),x=document.createElement('button');o.className='o';o.textContent=h.d+', '+SP[h.s][0]+': '+h.q;x.textContent='Apagar';o.onclick=()=>{S={...S,q:h.q,s:h.s,t:h.t||'G',got:h.got.map(g=>({...g})),id:h.id};read()};x.onclick=()=>{H.splice(i,1);ls('tarot-h',H);hist()};d.append(o,x);return d}))}
 function map(el,face1){const p=SP[S.s],m=p[3];el.className='map';el.style.maxWidth=m[0]*(face1?92:66)+'px';el.style.aspectRatio=m[0]+'/'+m[1];
 el.replaceChildren(...m[2].map((c,i)=>{const g=S.got[i],b=document.createElement(face1?'button':'div');b.style.cssText=`left:${(c[0]-.5)/m[0]*100}%;top:${(c[1]-.833)/m[1]*100}%;width:${100/m[0]}%;transform:rotate(${m[3][i]||0}deg)`;
 b.className=g?'on':i===S.got.length?'nx':'';b.innerHTML=g?(g.st&&face1?`<div style="grid-area:1/1;width:100%;height:100%" class="${g.inv?'inv':''}">${face(by(g.id))}</div>`:back())+(face1?`<i>${i+1}</i>`:''):i+1;
@@ -146,7 +149,7 @@ addEventListener('resize',()=>{if(S.v==='pick'){land();fit()}});
 function combo(){const L=SP[S.s][4]==='L';$('combo').hidden=!(L&&S.got.every(g=>g.st));if($('combo').hidden)return;
 const c=S.got.map(g=>by(g.id)),w=c.length===9?3:c.length,up=t=>t[0].toUpperCase()+t.slice(1);
 $('combo').querySelector('ul').innerHTML=c.map((a,i)=>(i+1)%w&&c[i+1]?`<li>${c.length===9&&i%3===0?`<span style="display:block;font-weight:700;margin-bottom:4px">${['O que se pensa','O que acontece','O que está por baixo'][i/3]}</span>`:''}<b>${a.n} + ${c[i+1].n}</b><br>${up(a.w)}, ${c[i+1].m}.</li>`:'').join('')}
-function read(){show('read');$('q').textContent=S.q;$('qs').textContent=SP[S.s][0]+(SP[S.s][3]?'. Toque em uma carta da mesa para ir até ela.':'');$('rmap').hidden=!SP[S.s][3];
+function read(){show('read');$('q').textContent=S.q;$('qs').textContent=SP[S.s][0]+(TN[S.t]?', tema '+{A:'amor',T:'trabalho'}[S.t]:'')+(SP[S.s][3]?'. Toque em uma carta da mesa para ir até ela.':'');$('rmap').hidden=!SP[S.s][3];
 const save=()=>{const h=H.find(h=>h.id===S.id);if(h){h.got=S.got.map(g=>({...g}));ls('tarot-h',H)}if(SP[S.s][3])map($('rmap'),1);$('all').hidden=S.got.every(g=>g.st);combo()};
 $('cards').replaceChildren(...S.got.map((g,i)=>{const d=document.createElement('div'),p=SP[S.s][2][i],cap=document.createElement('p');cap.className='cap';d.innerHTML=`<div class="pos"><b>${SP[S.s][3]?i+1+'. ':''}${p[0]}</b><span class="soft">${p[1]}</span></div>`;d.append(card(by(g.id),g,cap,save),cap);return d}));save()}
 function deck(){show('deck');$('deck').replaceChildren(...D.filter(c=>c.g===$('suit').value).map(c=>{const d=document.createElement('div'),cap=document.createElement('p');cap.className='cap';d.append(card(c,{st:1},cap),cap);return d}))}
@@ -158,9 +161,9 @@ if(ls('tarot-b')===22)$('b22').checked=true;
 $('hero').innerHTML=back()+face(by('00-o-louco'))+back();
 $('f').onsubmit=e=>{e.preventDefault();const q=$('ask').value.trim();$('err').hidden=!!q;if(!q)return $('ask').focus();
 const L=$('pL').checked,a=(L?D.filter(c=>c.w):D.slice(0,+$('f').elements.b.value)).map(c=>c.id);ls('tarot-p',L?'L':'T');if(!L)ls('tarot-b',a.length);for(let i=a.length-1;i;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}
-S={v:'pick',q,s:+$('f').elements.s.value,rev:!L&&$('rev').checked,got:[],deck:a.map(id=>({id,inv:!L&&$('rev').checked&&rnd(2)===1}))};fan();deal()};
+S={v:'pick',q,t:$('f').elements.t.value,s:+$('f').elements.s.value,rev:!L&&$('rev').checked,got:[],deck:a.map(id=>({id,inv:!L&&$('rev').checked&&rnd(2)===1}))};fan();deal()};
 $('undo').onclick=undo;
-$('go').onclick=()=>{S.id=Date.now();H.unshift({id:S.id,q:S.q,s:S.s,d:new Date().toLocaleDateString('pt-BR'),got:S.got.map(g=>({...g}))});H=H.slice(0,20);ls('tarot-h',H);read()};
+$('go').onclick=()=>{S.id=Date.now();H.unshift({id:S.id,q:S.q,t:S.t,s:S.s,d:new Date().toLocaleDateString('pt-BR'),got:S.got.map(g=>({...g}))});H=H.slice(0,20);ls('tarot-h',H);read()};
 $('all').onclick=()=>document.querySelectorAll('#cards button.c').forEach((b,i)=>S.got[i].st===0&&b.turn(1));
 $('new').onclick=()=>{$('ask').value='';show('home')};$('see').onclick=()=>{$('suit').value=$('pL').checked?'Lenormand':'Arcanos maiores';deck()};$('suit').onchange=deck;$('back').onclick=()=>show('home');
 const start=d=>{if(d&&d.S){S=d.S;$('ask').value=d.ask||'';if(S.v==='pick')fan();else if(S.v==='read')read();else if(S.v==='deck')deck();else show('home')}else show('home')};
