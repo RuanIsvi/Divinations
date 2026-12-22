@@ -13,6 +13,7 @@ Webapp de práticas divinatórias em português: tarot e Lenormand. A pessoa esc
 
 - `index.html`: o app pronto. Não edite direto, ele é gerado.
 - `cartas/`: as artes das cartas e o verso.
+- `manifest.webmanifest`, `sw.js` e `icones/`: permitem instalar o app e abrir sem internet.
 - `fonte/`: textos, visual e código usados para gerar o `index.html`.
 
 ## Atualizar

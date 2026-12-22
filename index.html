@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="theme-color" content="#5b0f1f">
+<meta name="apple-mobile-web-app-title" content="Divinations">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Divinations</title>
 <meta name="claude:search" content="Aplicativo de tarot e Lenormand em português. A pessoa escreve uma pergunta, escolhe tarot ou Lenormand e a tiragem, escolhe cartas de um baralho aberto em linhas e colunas, viradas para baixo, só com os 22 arcanos maiores ou com as 78 cartas, e vira cada uma para ver o que representa e o que pode significar. Tiragens de uma, três e cinco cartas, Mão de Éris, Arco de Diana, Cruz Celta e, no Lenormand, linhas e caixa de nove. Mesa vinho com cartas ilustradas. Também: tiragem de cartas, oráculo, tarô online.">
@@ -247,5 +252,6 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,ask:$('ask').value}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }</script>
 
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body>
 </html>
