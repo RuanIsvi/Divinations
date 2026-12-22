@@ -143,7 +143,11 @@ if(cap)cap.textContent=g.st===0?'Toque para virar':g.st===1?c.n+(g.inv?', invert
 const turn=st=>{const was=g.st;g.st=st;save&&save();if(was===2)setTimeout(()=>b.getBoundingClientRect().top<0&&b.scrollIntoView({block:'start'}),160);if(matchMedia('(prefers-reduced-motion:reduce)').matches||!b.animate)return draw();
 b.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:150,easing:'ease-in'}).onfinish=()=>{draw();b.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:190,easing:'ease-out'})}};
 b.onclick=e=>{const y=e.target.closest('.sy');y?names(y):turn(g.st===1?2:1)};b.turn=turn;draw();return b}
-function show(v){if(v!=='pick')land();S.v=v;V.forEach(x=>$('v-'+x).hidden=x!==v);hist();scrollTo(0,0)}
+function show(v){if(v!=='pick')land();S.v=v;V.forEach(x=>$('v-'+x).hidden=x!==v);hist();scrollTo(0,0);
+try{const d=history.state?.dentro;if(v!=='home'&&!d)history.pushState({dentro:1},'');else if(v==='home'&&d)history.back()}catch(e){}}
+// Botão voltar do celular: de qualquer tela, volta para a inicial
+try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('popstate',()=>{if(S.v!=='home'&&!history.state?.dentro){land();show('home')}});
 function hist(){$('low').hidden=S.v!=='home'||!H.length;$('hist').replaceChildren(...H.map((h,i)=>{const d=document.createElement('div'),o=document.createElement('button'),x=document.createElement('button');o.className='o';o.textContent=h.d+', '+SP[h.s][0]+': '+h.q;x.textContent='Apagar';o.onclick=()=>{S={...S,q:h.q,s:h.s,got:h.got.map(g=>({...g})),id:h.id};read()};x.onclick=()=>{H.splice(i,1);ls('tarot-h',H);hist()};d.append(o,x);return d}))}
 function map(el,face1){const p=SP[S.s],m=p[3];el.className='map';el.style.maxWidth=m[0]*(face1?92:66)+'px';el.style.aspectRatio=m[0]+'/'+m[1];
 el.replaceChildren(...m[2].map((c,i)=>{const g=S.got[i],b=document.createElement(face1?'button':'div');b.style.cssText=`left:${(c[0]-.5)/m[0]*100}%;top:${(c[1]-.833)/m[1]*100}%;width:${100/m[0]}%;transform:rotate(${m[3][i]||0}deg)`;
