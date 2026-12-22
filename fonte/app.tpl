@@ -1,18 +1,33 @@
 <title>Divinations</title>
-<meta name="claude:search" content="Aplicativo de tarot e Lenormand em português. A pessoa escreve uma pergunta, escolhe cartas de um baralho aberto em linhas e colunas, viradas para baixo, só com os 22 arcanos maiores ou com as 78 cartas, e vira cada uma para ver o que representa e o que pode significar. Tiragens de uma, três e cinco cartas, Mão de Éris, Arco de Diana, Cruz Celta e, no Lenormand, linhas e caixa de nove. Mesa vinho com cartas ilustradas. Também: tiragem de cartas, oráculo, tarô online.">
+<meta name="claude:search" content="Aplicativo de tarot e Lenormand em português. A pessoa escreve uma pergunta, escolhe tarot ou Lenormand e a tiragem, escolhe cartas de um baralho aberto em linhas e colunas, viradas para baixo, só com os 22 arcanos maiores ou com as 78 cartas, e vira cada uma para ver o que representa e o que pode significar. Tiragens de uma, três e cinco cartas, Mão de Éris, Arco de Diana, Cruz Celta e, no Lenormand, linhas e caixa de nove. Mesa vinho com cartas ilustradas. Também: tiragem de cartas, oráculo, tarô online.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Grenze+Gotisch:wght@600&display=swap">
 <style>/*CSS*/
-#v-home{overflow:clip}#home{display:grid;gap:28px}@media(min-width:680px){#home{grid-template-columns:1.1fr 1fr;align-items:center}}
-#brand{font:600 26px/1 'Grenze Gotisch',serif;color:var(--sky)}form h1{margin-top:-8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.op b{margin:0!important}#combo{max-width:680px;margin:36px auto 0}#combo ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#combo li{background:var(--paper);color:var(--pen);border-radius:12px;padding:12px 16px}#combo li b{color:var(--red)}
-form{display:grid;gap:16px}label b{display:block;margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#v-home:not([hidden]){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}#v-home form{flex:1}#v-home{overflow:clip;padding-top:calc(env(safe-area-inset-top,0px) + clamp(18px,4vw,34px))}
+#v-home h1{text-align:center;font-size:clamp(62px,19vw,136px);line-height:.95;padding-inline:8px}
+#arc{--w:clamp(98px,27vw,190px);position:relative;height:calc(var(--w)*1.42);margin-top:clamp(14px,3vw,26px)}
+#arc img{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:3/5;object-fit:cover;margin-left:calc(var(--w)/-2);border-radius:9px;transform-origin:50% 230%;transform:rotate(var(--a));box-shadow:0 0 0 2px var(--paper),-4px 6px 14px #0007;animation:arc .8s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes arc{from{transform:rotate(0)}}
+#f{position:relative;background:var(--deep);border-radius:50% 50% 0 0/26px 26px 0 0;padding-block:34px 36px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));box-shadow:0 -8px 22px #0006}
+#f .in{max-width:640px;display:grid;gap:14px}#f label{font:600 clamp(29px,7.4vw,42px)/1.05 'Grenze Gotisch',serif;text-align:center;text-wrap:balance}
+#f textarea{background:var(--paper);color:var(--pen);border-color:var(--paper);resize:vertical}#err{color:var(--sky);font-weight:700}
+.deck{border:0;border-radius:16px;padding:16px 8px 14px;color:var(--paper);display:grid;justify-items:center;gap:10px;overflow:hidden;transition:transform .16s}#goT{background:var(--red)}#goL{background:#1d5f7d}
+.deck b{font:600 clamp(29px,8vw,38px)/1 'Grenze Gotisch',serif}.tr{position:relative;display:block;width:100%;height:clamp(104px,29vw,150px)}
+.tr img{position:absolute;left:50%;top:6px;height:92%;aspect-ratio:3/5;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1.5px var(--paper),0 4px 10px #0006;transform-origin:50% 120%;transform:translateX(-50%) rotate(var(--a));transition:transform .25s}
+@media(hover:hover){.deck:hover .tr img{transform:translateX(-50%) rotate(calc(var(--a)*1.5))}}.deck:active{transform:scale(.97)}
+#see{justify-self:center}
+#v-set .in{max-width:760px;display:grid;gap:18px}#v-set .in>button{justify-self:start}#v-set h2{font-size:clamp(46px,12vw,72px)}#sq{margin-top:-10px;font-size:19px;overflow-wrap:anywhere}#v-set h3{font-size:30px;margin-top:6px}
+.op.big{flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:16px 8px;position:relative;font-size:18px}.op.big input{position:absolute;opacity:0}.op.big:has(:focus-visible){outline:3px solid var(--sky);outline-offset:3px}
+#ops{display:grid;gap:10px}@media(min-width:680px){#ops{grid-template-columns:1fr 1fr}}
+#ops button{border:0;border-radius:14px;background:var(--paper);color:var(--pen);display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:10px 14px;transition:transform .16s}#ops button:active{transform:scale(.98)}
+#ops svg{width:76px;height:64px}#ops b{display:block;font-size:19px;line-height:1.2;color:var(--red)}#ops span span{line-height:1.3;display:block}
+#bar{display:flex;gap:12px;align-items:center}#bar p{flex:1}
+#combo{max-width:680px;margin:36px auto 0}#combo ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#combo li{background:var(--paper);color:var(--pen);border-radius:12px;padding:12px 16px}#combo li b{color:var(--red)}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:700;margin-bottom:6px;padding:0}
 .op{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--deep);cursor:pointer}
 .op:has(:checked){background:var(--ink);color:var(--pen)}.op input,.ck input{width:20px;height:20px;accent-color:var(--red);flex:none}
 .ck{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
-.hero{position:relative;height:clamp(230px,48vw,420px)}
-#hero>*{position:absolute;left:50%;bottom:0;height:84%;width:auto;aspect-ratio:3/5;transform-origin:50% 110%;transform:translateX(-50%)}
-#hero>*:nth-child(1){transform:translateX(-50%) rotate(-20deg)}#hero>*:nth-child(2){z-index:1}#hero>*:nth-child(3){transform:translateX(-50%) rotate(20deg)}
 svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;object-fit:cover}
 #v-pick{padding-block:14px 24px}#v-pick .in{max-width:1180px}
 #pq{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -45,7 +60,7 @@ svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;objec
 .cap{text-align:center;margin-top:10px;min-height:26px}
 #q{font-size:clamp(24px,4vw,34px);line-height:1.2;overflow-wrap:anywhere;margin-top:6px}
 #hist{display:grid;gap:8px;margin-top:14px}#hist div{display:flex;gap:8px}#hist .o{flex:1;text-align:left;border-radius:12px;background:var(--deep);border:0}
-#low{background:var(--deep)}
+#low{background:var(--bg)}
 .map{position:relative;margin-inline:auto;width:100%}
 .map>*{position:absolute;padding:0;min-height:0;border:1.5px dashed var(--soft);border-radius:7px;overflow:hidden;display:grid;place-items:center;font-weight:700;aspect-ratio:3/5}
 .map .on{border-color:var(--deep);border-style:solid;box-shadow:0 2px 6px #0006}.map .nx{border:3px solid var(--sky);color:var(--sky)}.map .c{border-radius:5px;grid-area:1/1}.map i{grid-area:1/1;z-index:1;font-style:normal;background:var(--pen);color:var(--ink);border-radius:99px;min-width:24px;text-align:center;font-size:14px;align-self:end;margin-bottom:5px}
@@ -53,18 +68,17 @@ svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;objec
 #rmap{margin-top:24px}#cards>div{scroll-margin-top:20px}
 </style>
 <main>
-<section class="band" id="v-home"><div class="in" id="home">
-<form id="f"><p id="brand">Divinations</p><h1>O que você quer perguntar às cartas?</h1>
-<label><b>Sua pergunta</b><textarea id="ask" rows="3" maxlength="300" placeholder="Ex.: O que preciso enxergar sobre meu trabalho?"></textarea></label>
-<fieldset><legend>Prática</legend><div class="two"><label class="op"><input type="radio" name="p" id="pT" value="T" checked><b>Tarot</b></label><label class="op"><input type="radio" name="p" id="pL" value="L"><b>Lenormand</b></label></div><p class="soft" id="pd"></p></fieldset>
-<fieldset><legend>Tiragem</legend><div id="ops" style="display:grid;gap:8px"></div></fieldset>
-<fieldset id="fb"><legend>Baralho</legend><label class="op"><input type="radio" name="b" id="b22" value="22"><span><b style="display:inline;margin:0">Só arcanos maiores</b>: 22 cartas, os grandes temas</span></label><label class="op"><input type="radio" name="b" id="b78" value="78" checked><span><b style="display:inline;margin:0">Maiores e menores</b>: 78 cartas, com detalhes do dia a dia</span></label></fieldset>
-<label class="ck" id="fr"><input type="checkbox" id="rev" checked>Usar cartas invertidas</label>
-<p id="err" role="alert" class="soft" hidden>Escreva sua pergunta para começar.</p>
-<div class="row"><button class="main">Embaralhar</button><button type="button" id="see">Conhecer as cartas</button></div></form>
-<div class="hero" id="hero" aria-hidden="true"></div></div></section>
+<section id="v-home"><h1>Divinations</h1><div id="arc" aria-hidden="true"></div>
+<form id="f"><div class="in"><label for="ask">Qual sua pergunta para as cartas?</label>
+<textarea id="ask" rows="3" maxlength="300" aria-describedby="err"></textarea><p id="err" role="alert" hidden>Escreva sua pergunta para continuar.</p>
+<div class="two"><button class="deck" id="goT" value="T"><span class="tr" aria-hidden="true"></span><b>Tarot</b></button><button class="deck" id="goL" value="L"><span class="tr" aria-hidden="true"></span><b>Lenormand</b></button></div>
+<button type="button" id="see">Conhecer as cartas</button></div></form></section>
+<section class="band" id="v-set" hidden><div class="in"><button id="bk1">Voltar</button><h2 id="st"></h2><p id="sq" class="soft"></p>
+<fieldset id="fb"><legend>Baralho</legend><div class="two"><label class="op big"><input type="radio" name="b" id="b22" value="22"><b>Arcanos maiores</b><span>22 cartas</span></label><label class="op big"><input type="radio" name="b" id="b78" value="78" checked><b>Todos os arcanos</b><span>78 cartas</span></label></div>
+<label class="ck"><input type="checkbox" id="rev" checked>Usar cartas invertidas</label></fieldset>
+<h3>Escolha a tiragem</h3><div id="ops"></div></div></section>
 <section class="band" id="low" hidden><div class="in"><h2>Leituras anteriores</h2><div id="hist"></div><p class="soft" style="margin-top:10px">Ficam guardadas só neste navegador.</p></div></section>
-<section class="band" id="v-pick" hidden><div class="in"><p class="soft" id="pq"></p>
+<section class="band" id="v-pick" hidden><div class="in"><div id="bar"><button id="bk2">Voltar</button><p class="soft" id="pq"></p></div>
 <div id="top"><div id="say"><div aria-live="polite" id="nx"></div><div class="row"><button class="main" id="go" hidden>Ver leitura</button><button id="undo">Desfazer</button></div></div><div id="slots" aria-hidden="true"></div></div>
 <div id="fan" role="group" aria-label="Baralho aberto, cartas viradas para baixo"></div></div></section>
 <section class="band" id="v-read" hidden><div class="in"><p class="soft">Sua pergunta</p><p id="q"></p><p class="soft" id="qs"></p><div id="rmap"></div><div class="row" style="justify-content:center;margin-top:18px"><button id="all">Revelar todas</button></div><div id="cards"></div><div id="combo" hidden><h2>Lendo em conjunto</h2><p class="soft" style="margin-top:8px">No Lenormand, cada carta completa a anterior, como palavras de uma frase.</p><ul></ul></div>
@@ -86,7 +100,7 @@ const SP=[['Uma carta','resposta direta',[['Mensagem','O ponto central da sua pe
 ['Linha de cinco','uma frase com mais contexto',[['Primeira','O ponto de partida'],['Segunda','O que leva ao tema'],['Centro','O tema principal'],['Quarta','Como o tema se desdobra'],['Quinta','Para onde a frase caminha']],[5.6,1.75,[[.55,.87],[1.67,.87],[2.8,.87],[3.92,.87],[5.05,.87]],[]],'L'],
 ['Caixa de nove','retrato completo da situação',[['Pensamentos, passado','O que você já pensou ou sonhou'],['Pensamentos, presente','O que ocupa a mente agora'],['Pensamentos, futuro','O que você vai desejar ou planejar'],['Realidade, passado','O que aconteceu'],['Centro','O tema da leitura'],['Realidade, futuro','O que tende a acontecer'],['Base, passado','De onde isso vem'],['Base, presente','O que sustenta a situação sem aparecer'],['Base, futuro','O que vai servir de apoio']],[3.7,5.7,[[.6,.95],[1.85,.95],[3.1,.95],[.6,2.85],[1.85,2.85],[3.1,2.85],[.6,4.75],[1.85,4.75],[3.1,4.75]],[]],'L']];
 const $=i=>document.getElementById(i),by=id=>D.find(c=>c.id===id);
-const V=['home','pick','read','deck'];
+const V=['home','set','pick','read','deck'];
 let S={v:'home',q:'',s:1,rev:true,deck:[],got:[]};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 let H=ls('tarot-h')||[];
@@ -109,8 +123,8 @@ const SG={aries:['Áries','M12 21V9C12 4 9.5 3 7 3S3.5 5 4 8s2 3 3 2.5M12 9c0-5 
 mercurio:['Mercúrio',ci(12,10,4)+'M12 14v8M9 18h6M7 2c0 5 10 5 10 0'],venus:['Vênus',ci(12,8,5)+'M12 13v9M8 18h8'],lua:['Lua','M15 3a9 9 0 1 0 0 18a11 11 0 0 1 0-18'],jupiter:['Júpiter','M5 6c2-4 8-3 7 2-1 4-4 6-8 8h16M16 4v17'],marte:['Marte',ci(10,14,6)+'M14.500 9.500L21 3M15 3h6v6'],sol:['Sol',ci(12,12,8)+ci(12,12,1)],saturno:['Saturno','M8 3v13M4.500 6h8M8 11c3-4 9-2 8 2-1 3-4 4-2 7 1 1 2 1 3 0'],urano:['Urano','M6 3v10M18 3v10M6 8h12M12 3v13'+ci(12,19,2.5)],netuno:['Netuno','M5 4v4c0 8 14 8 14 0V4M12 3v18M8 18h8'],plutao:['Plutão',ci(12,6,3)+'M5 5c0 10 14 10 14 0M12 12v9M8 17h8']};
 const ic=(d,f)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${f}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const sgs=c=>c.sg?c.sg.split(' '):[];
-const seals=c=>`<div class="seals"><span class="num">${c.nu}</span><span class="sy">${ic(EL[c.e][2],EL[c.e][1])}${sgs(c).map(k=>ic(SG[k][1],'#fff6ea')).join('')}</span></div>`;
-const spoken=c=>`, número ${c.nu}, elemento ${EL[c.e][0]}${c.sg?', '+sgs(c).map(k=>SG[k][0]).join(', '):''}`;
+const seals=c=>`<div class="seals"><span class="num">${c.nu}</span><span class="sy">${ic(EL[c.e][2],EL[c.e][1])}${sgs(c).map(k=>ic(SG[k][1],'#fff6ea')).join('')}${c.pl?ic(SG[c.pl][1],'#dcbcff'):''}</span></div>`;
+const spoken=c=>`, número ${c.nu}, elemento ${EL[c.e][0]}${c.sg?', '+sgs(c).map(k=>SG[k][0]).join(', '):''}${c.pl?', planeta '+SG[c.pl][0]:''}`;
 // inv: undefined na galeria (mostra tudo), true ou false na leitura
 const text=(c,inv)=>{const g=inv===undefined,t=(h,x,k='')=>`<div class="${k}"><b>${h}</b><p>${x}</p></div>`,two=(a,b)=>g?a+(b?` <i>Invertida:</i> ${b}`:''):inv?b:a;
 return `<div class="txt">${seals(c)}<h3>${c.n}</h3><p class="lead">${c.r}</p>${inv?t('Nesta leitura, invertida',c.v,'now'):''}${t('Significado geral',c.ge)}<div><b>Palavras-chave</b><ul>${c.pc.split(', ').map(k=>`<li>${k}</li>`).join('')}</ul></div>${t('No amor',two(c.al,c.alv))}${t('No trabalho e no dinheiro',two(c.tb,c.tbv))}${t('Conselho',c.co)}${g&&c.v?t('Quando sai invertida',c.v):''}${c.t?t('Naipe de '+c.g,'Fala de '+c.t+'.'):''}${c.m?t('Depois de outra carta',`Indica que algo vem ${c.m}.`):''}<small>Toque para ver a imagem</small></div>`};
@@ -167,20 +181,23 @@ function read(){show('read');$('q').textContent=S.q;$('qs').textContent=SP[S.s][
 const save=()=>{const h=H.find(h=>h.id===S.id);if(h){h.got=S.got.map(g=>({...g}));ls('tarot-h',H)}if(SP[S.s][3])map($('rmap'),1);$('all').hidden=S.got.every(g=>g.st);combo()};
 $('cards').replaceChildren(...S.got.map((g,i)=>{const d=document.createElement('div'),p=SP[S.s][2][i],cap=document.createElement('p');cap.className='cap';d.innerHTML=`<div class="pos"><b>${SP[S.s][3]?i+1+'. ':''}${p[0]}</b><span class="soft">${p[1]}</span></div>`;d.append(card(by(g.id),g,cap,save),cap);return d}));save()}
 function deck(){show('deck');$('deck').replaceChildren(...D.filter(c=>c.g===$('suit').value).map(c=>{const d=document.createElement('div'),cap=document.createElement('p');cap.className='cap';d.append(card(c,{st:1},cap),cap);return d}))}
-function prac(){const L=$('pL').checked;$('fb').hidden=$('fr').hidden=L;$('pd').textContent=L?'36 cartas diretas, lidas em combinação. Bom para perguntas do dia a dia.':'Símbolos e arquétipos. Bom para refletir e se entender.';
-$('ops').innerHTML=SP.map((s,i)=>(s[4]==='L')===L?`<label class="op"><input type="radio" name="s" id="s${i}" value="${i}" ${i===(L?6:1)?'checked':''}><span><b style="display:inline;margin:0">${s[0]}</b>: ${s[1]}</span></label>`:'').join('')}
-if(ls('tarot-p')==='L')$('pL').checked=true;prac();$('pT').onchange=$('pL').onchange=prac;
+const dia=s=>{const m=s[3]||[s[2].length*1.13,1.75,s[2].map((_,i)=>[.565+i*1.13,.875]),[]];return `<svg viewBox="${-.1} ${-.1} ${m[0]+.2} ${m[1]+.2}" aria-hidden="true">${m[2].map((c,i)=>`<rect x="${c[0]-.45}" y="${c[1]-.75}" width=".9" height="1.5" rx=".1" transform="rotate(${m[3][i]||0} ${c[0]} ${c[1]})" fill="${i%2?'#1d5f7d':'#c22a35'}" stroke="#fff6ea" stroke-width=".08"/>`).join('')}</svg>`};
+function setup(){show('set');const L=S.p==='L';$('st').textContent=L?'Lenormand':'Tarot';$('sq').textContent=S.q;$('fb').hidden=L;
+$('ops').replaceChildren(...SP.flatMap((s,i)=>{if((s[4]==='L')!==L)return[];const b=document.createElement('button');b.id='s'+i;b.innerHTML=`${dia(s)}<span><b>${s[0]}</b><span>${s[1][0].toUpperCase()+s[1].slice(1)}</span></span>`;b.onclick=()=>begin(i);return[b]}))}
 $('suit').innerHTML=[...new Set(D.map(c=>c.g))].map(g=>`<option>${g}</option>`).join('');
 if(ls('tarot-b')===22)$('b22').checked=true;
-$('hero').innerHTML=back()+face(by('00-o-louco'))+back();
+const pic=(ids,st)=>ids.map((k,i)=>`<img src="cartas/inicio/${k}.webp" alt="" style="--a:${(i-(ids.length-1)/2)*st}deg">`).join('');
+$('arc').innerHTML=pic(['lenormand-24-coracao', '19-o-sol', '02-a-sacerdotisa', '10-a-roda-da-fortuna', '01-o-mago', '18-a-lua', 'lenormand-07-serpente'],10);$('goT').firstElementChild.innerHTML=pic(['09-o-eremita', '17-a-estrela', '00-o-louco'],14);$('goL').firstElementChild.innerHTML=pic(['lenormand-12-passaros', 'lenormand-01-cavaleiro', 'lenormand-03-navio'],14);
 $('f').onsubmit=e=>{e.preventDefault();const q=$('ask').value.trim();$('err').hidden=!!q;if(!q)return $('ask').focus();
-const L=$('pL').checked,a=(L?D.filter(c=>c.w):D.slice(0,+$('f').elements.b.value)).map(c=>c.id);ls('tarot-p',L?'L':'T');if(!L)ls('tarot-b',a.length);for(let i=a.length-1;i;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}
-S={v:'pick',q,s:+$('f').elements.s.value,rev:!L&&$('rev').checked,got:[],deck:a.map(id=>({id,inv:!L&&$('rev').checked&&rnd(2)===1}))};fan();deal()};
+S={v:'set',q,p:e.submitter?.value||'T',s:1,got:[],deck:[]};setup()};
+function begin(n){const L=S.p==='L',a=(L?D.filter(c=>c.w):D.slice(0,($('b22').checked?22:78))).map(c=>c.id);if(!L)ls('tarot-b',a.length);for(let i=a.length-1;i;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}
+S={v:'pick',q:S.q,p:S.p,s:n,rev:!L&&$('rev').checked,got:[],deck:a.map(id=>({id,inv:!L&&$('rev').checked&&rnd(2)===1}))};fan();deal()}
+$('bk1').onclick=()=>show('home');$('bk2').onclick=()=>{land();S.got=[];setup()};
 $('undo').onclick=undo;
 $('go').onclick=()=>{S.id=Date.now();H.unshift({id:S.id,q:S.q,s:S.s,d:new Date().toLocaleDateString('pt-BR'),got:S.got.map(g=>({...g}))});H=H.slice(0,20);ls('tarot-h',H);read()};
 $('all').onclick=()=>document.querySelectorAll('#cards button.c').forEach((b,i)=>S.got[i].st===0&&b.turn(1));
-$('new').onclick=()=>{$('ask').value='';show('home')};$('see').onclick=()=>{$('suit').value=$('pL').checked?'Lenormand':'Arcanos maiores';deck()};$('suit').onchange=deck;$('back').onclick=()=>show('home');
-const start=d=>{if(d&&d.S){S=d.S;$('ask').value=d.ask||'';if(S.v==='pick')fan();else if(S.v==='read')read();else if(S.v==='deck')deck();else show('home')}else show('home')};
+$('new').onclick=()=>{$('ask').value='';show('home')};$('see').onclick=()=>{$('suit').value='Arcanos maiores';deck()};$('suit').onchange=deck;$('back').onclick=()=>show('home');
+const start=d=>{if(d&&d.S){S=d.S;$('ask').value=d.ask||'';if(S.v==='set')setup();else if(S.v==='pick')fan();else if(S.v==='read')read();else if(S.v==='deck')deck();else show('home')}else show('home')};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,ask:$('ask').value}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }</script>

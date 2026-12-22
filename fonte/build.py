@@ -113,6 +113,14 @@ for i,c in enumerate(C):
     else:
         e,p,h=NP[c['g']];p=p.split();h=h.split();k=c['k']
         c.update(nu=str(k),e=e,sg=' '.join(p) if k in(1,11) else p[(k-2)//3] if k<11 else h[{13:0,12:1,14:2}[k]])
+# Planeta: regente tradicional do signo; nas cartas 2 a 10, o planeta do decanato
+RG=dict(aries='marte',touro='venus',gemeos='mercurio',cancer='lua',leao='sol',virgem='mercurio',libra='venus',escorpiao='marte',sagitario='jupiter',capricornio='saturno',aquario='saturno',peixes='jupiter')
+DC={'Paus':'marte sol venus saturno jupiter marte mercurio lua saturno','Copas':'venus mercurio lua marte sol venus saturno jupiter marte','Espadas':'lua saturno jupiter venus mercurio lua jupiter marte sol','Ouros':'jupiter marte sol mercurio lua saturno sol venus mercurio'}
+for c in C:
+    s=c['sg'].split()
+    if len(s)==1 and s[0] not in RG:c.update(sg='',pl=s[0])
+    elif c['g'] in DC and 1<c['k']<11:c['pl']=DC[c['g']].split()[c['k']-2]
+    else:c['pl']=RG[s[0]] if len(s)==1 else ''
 app=[{k:v for k,v in c.items() if k not in('a','u')} for c in C]
 gd=[{k:c[k] for k in('id','n','g','a')} for c in C]
 css=open('base.css').read()
