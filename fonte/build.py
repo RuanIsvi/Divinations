@@ -99,9 +99,9 @@ gd=[{k:c[k] for k in('id','n','g','a')} for c in C]
 css=open('base.css').read()
 import glob,os
 art={os.path.basename(p)[:-5]:'cartas/'+os.path.basename(p) for p in sorted(glob.glob('../cartas/*.webp'))}
-assert set(art)<={c['id'] for c in C}|{'verso'}
+assert set(art)<={c['id'] for c in C}|{'verso','verso-mini'}
 for f,d in(('app',app),('guia',gd)):
-    h=open(f+'.tpl').read().replace('/*CSS*/',css).replace('/*ART*/',json.dumps(art)).replace('/*READY*/',json.dumps(list(art))).replace('/*DATA*/',json.dumps(d,ensure_ascii=False,separators=(',',':')))
+    h=open(f+'.tpl').read().replace('/*CSS*/',css).replace('/*ART*/',json.dumps(art)).replace('/*READY*/',json.dumps([k for k in art if k!='verso-mini'])).replace('/*DATA*/',json.dumps(d,ensure_ascii=False,separators=(',',':')))
     open({'app':'tarot.html','guia':'guia-de-artes.html'}[f],'w').write(h)
 
 # index.html: versão completa para publicar em qualquer hospedagem
