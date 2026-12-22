@@ -216,19 +216,29 @@ S={v:'set',q,p:e.submitter?.value||'T',s:1,got:[],deck:[]};setup()};
 function begin(n){const L=S.p==='L',a=(L?D.filter(c=>c.w):D.slice(0,($('b22').checked?22:78))).map(c=>c.id);if(!L)ls('tarot-b',a.length);for(let i=a.length-1;i;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}
 S={v:'pick',q:S.q,p:S.p,s:n,rev:!L&&$('rev').checked,got:[],deck:a.map(id=>({id,inv:!L&&$('rev').checked&&rnd(2)===1}))};fan();deal()}
 // Leque da tela inicial: as cartas se abrem onde o dedo passa e se juntam do outro lado
-{const A=$('arc'),I=[...A.children],G=I.length-1,T=G*10,MAX=14.5;let on=false,f=G/2,tf=f,k=0,tk=0,raf=0,auto=0;
+{const A=$('arc'),I=[...A.children],G=I.length-1,T=G*10,MAX=14.5;let on=false,f=G/2,tf=f,k=0,tk=0,raf=0,auto=0,o=0,to=0,ready=false;
 const put=()=>{let w=Array.from({length:G},(_,i)=>1+k*(.3+1.1*Math.exp(-(((i+.5-f)/1.9)**2))-1)),t=w.reduce((a,b)=>a+b),g=w.map(x=>x/t*T);
 for(let n=0;n<4;n++){const ex=g.reduce((a,x)=>a+Math.max(0,x-MAX),0);if(ex<.01)break;const fr=g.reduce((a,x)=>a+(x<MAX?x:0),0);g=g.map(x=>x>=MAX?MAX:x+ex*x/fr)}
-let a=-T/2;I.forEach((e,i)=>{e.style.setProperty('--a',a.toFixed(2)+'deg');a+=g[i]||0})};
-const step=()=>{f+=(tf-f)*.16;k+=(tk-k)*(tk?.13:.06);if(!tk&&k<.004){k=0;raf=0;return put()}put();raf=requestAnimationFrame(step)};
+let a=-T/2;I.forEach((e,i)=>{e.style.setProperty('--a',(a+o).toFixed(2)+'deg');a+=g[i]||0})};
+const step=()=>{f+=(tf-f)*.16;k+=(tk-k)*(tk?.13:.06);o+=(to-o)*.1;if(!tk&&!to&&k<.004&&Math.abs(o)<.02){k=o=0;raf=0;return put()}put();raf=requestAnimationFrame(step)};
 const go=()=>{if(calm()){f=tf;k=tk;put()}else if(!raf)raf=requestAnimationFrame(step)};
 const at=e=>{const q=A.getBoundingClientRect(),R=I[0].offsetHeight*2.3,d=Math.asin(Math.max(-.9,Math.min(.9,(e.clientX-q.left-q.width/2)/R)))*180/Math.PI;tf=Math.max(.6,Math.min(G-.6,G/2+d/10));if(k<.05)f=tf;tk=1;go()};
-const off=()=>{on=false;tk=0;go()};
-A.onpointerdown=e=>{clearInterval(auto);on=true;at(e)};
-A.onpointermove=e=>{if(on||e.pointerType==='mouse'){clearInterval(auto);at(e)}};
+const off=()=>{on=false;tk=0;go()};const stop=()=>{clearInterval(auto);ready=true;to=0};
+A.onpointerdown=e=>{stop();on=true;at(e)};
+A.onpointermove=e=>{if(on||e.pointerType==='mouse'){stop();at(e)}};
 A.onpointerup=e=>{if(e.pointerType!=='mouse')off();on=false};A.onpointercancel=A.onpointerleave=off;
 // uma passada de mão ao abrir o app
-if(!calm())setTimeout(()=>{if(tk||S.v!=='home')return;f=tf=1;tk=1;go();auto=setInterval(()=>{tf+=.16;if(tf>G-1){clearInterval(auto);tk=0}},32)},950)}
+if(!calm())setTimeout(()=>{if(tk||S.v!=='home'){ready=true;return}f=tf=1;tk=1;go();auto=setInterval(()=>{tf+=.16;if(tf>G-1){stop();tk=0}},32)},950);
+// inclinar o celular: as cartas escorregam para o lado mais baixo e se abrem do outro
+let base=null,last=0,alive=false;
+const tilt=e=>{if(e.beta!=null)alive=true;if(e.beta==null||e.gamma==null||!ready||on||S.v!=='home'||document.hidden){base=null;return}
+const R=Math.PI/180,q=(screen.orientation?.angle??window.orientation??0)*R,x=Math.cos(e.beta*R)*Math.sin(e.gamma*R)*Math.cos(q)+Math.sin(e.beta*R)*Math.sin(q),v=Math.asin(Math.max(-1,Math.min(1,x)))/R,now=performance.now();
+if(base===null){base=v;last=now;return}base+=(v-base)*Math.min(1,(now-last)/5000);last=now;
+const d=Math.max(-24,Math.min(24,v-base)),m=Math.abs(d);if(m<1.2){tk=to=0}else{tf=Math.max(.6,Math.min(G-.6,G/2-d/24*G*.62));if(k<.05)f=G/2;tk=Math.min(1,(m-1.2)/9);to=d*.16}
+if(tk||to||raf)go()};
+// iPhone: o sensor só responde depois de um toque e da permissão da pessoa
+const DO=window.DeviceOrientationEvent;if(DO&&!calm()){addEventListener('deviceorientation',tilt);
+if(DO.requestPermission){DO.requestPermission().catch(()=>{});A.addEventListener('touchend',()=>{if(alive||ls('tarot-m')==='nao')return;DO.requestPermission().then(p=>{if(p==='denied')ls('tarot-m','nao')}).catch(()=>{})})}}}
 $('bk1').onclick=()=>show('home');$('bk2').onclick=()=>{land();S.got=[];setup()};
 $('undo').onclick=()=>{cutting=false;undo()};$('mix').onclick=mix;$('cut').onclick=()=>{land();cutting=!cutting;pick()};
 $('go').onclick=()=>{S.id=Date.now();H.unshift({id:S.id,q:S.q,s:S.s,d:new Date().toLocaleDateString('pt-BR'),got:S.got.map(g=>({...g}))});H=H.slice(0,20);ls('tarot-h',H);read()};
