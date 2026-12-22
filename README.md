@@ -7,6 +7,7 @@ Webapp de práticas divinatórias em português: tarot e Lenormand. A pessoa esc
 - Baralho de tarot: só os 22 arcanos maiores ou as 78 cartas
 - Cada carta traz: significado geral, palavras-chave, amor, trabalho e dinheiro, conselho e invertida (`fonte/geral.txt` e `fonte/temas-*.txt`)
 - Ao virar, a carta mostra número, elemento, signo e planeta (correspondências da Golden Dawn; no Lenormand, só número e elemento, pelo naipe tradicional)
+- Configurações: nome da pessoa (saudação na tela inicial), tema claro ou escuro e download das cartas para usar sem internet
 - As leituras anteriores ficam guardadas só no navegador de quem usa
 
 ## Arquivos
