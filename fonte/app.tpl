@@ -50,8 +50,11 @@ svg.c,img.c,.c img{display:block;width:100%;height:100%;border-radius:12px;objec
 .c{display:block;width:100%;aspect-ratio:3/5;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--paper);color:var(--pen);text-align:left;position:relative}
 .map .inv,.c .inv{transform:rotate(180deg)}
 .seals{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-.seals span{background:#2c0a12;color:#fff6ea;border-radius:99px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 9px}
+.seals>span{background:#2c0a12;color:#fff6ea;border-radius:99px;min-height:36px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 9px}
 .seals .num{min-width:36px;font-weight:700;font-size:17px;line-height:1}.seals svg{width:20px;height:20px;display:block;flex:none;overflow:visible}
+.seals .sy{pointer-events:auto;cursor:pointer;position:relative;overflow:hidden;overflow:clip;overflow-clip-margin:12px}.sy::before{content:'';position:absolute;inset:-10px -10px -12px -16px}
+.it{display:flex;align-items:center;gap:9px}.it em{display:none;font-style:normal;font-size:16px;line-height:1.2;white-space:nowrap}
+.seals .sy.full{flex-direction:column;align-items:flex-start;border-radius:18px;padding:11px 15px 11px 11px;gap:9px}.full em{display:block}
 .txt .seals{position:static;margin-bottom:-4px}
 .txt .leg{margin-top:-8px;font-size:15px;color:#6d4a4a}
 .c.open{aspect-ratio:auto;height:auto}
@@ -124,7 +127,9 @@ const SG={aries:['Áries','M12 21V9C12 4 9.5 3 7 3S3.5 5 4 8s2 3 3 2.5M12 9c0-5 
 mercurio:['Mercúrio',ci(12,10,4)+'M12 14v8M9 18h6M7 2c0 5 10 5 10 0'],venus:['Vênus',ci(12,8,5)+'M12 13v9M8 18h8'],lua:['Lua','M15 3a9 9 0 1 0 0 18a11 11 0 0 1 0-18'],jupiter:['Júpiter','M5 6c2-4 8-3 7 2-1 4-4 6-8 8h16M16 4v17'],marte:['Marte',ci(10,14,6)+'M14.500 9.500L21 3M15 3h6v6'],sol:['Sol',ci(12,12,8)+ci(12,12,1)],saturno:['Saturno','M8 3v13M4.500 6h8M8 11c3-4 9-2 8 2-1 3-4 4-2 7 1 1 2 1 3 0'],urano:['Urano','M6 3v10M18 3v10M6 8h12M12 3v13'+ci(12,19,2.5)],netuno:['Netuno','M5 4v4c0 8 14 8 14 0V4M12 3v18M8 18h8'],plutao:['Plutão',ci(12,6,3)+'M5 5c0 10 14 10 14 0M12 12v9M8 17h8']};
 const ic=(d,f)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${f}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const sgs=c=>c.sg?c.sg.split(' '):[];
-const seals=c=>`<div class="seals"><span class="num">${c.nu}</span><span class="sy">${ic(EL[c.e][2],EL[c.e][1])}${sgs(c).map(k=>ic(SG[k][1],'#fff6ea')).join('')}${c.pl?ic(SG[c.pl][1],'#dcbcff'):''}</span></div>`;
+const seals=c=>{const it=(d,f,n)=>`<span class="it">${ic(d,f)}<em>${n}</em></span>`;return `<div class="seals"><span class="num">${c.nu}</span><span class="sy">${it(EL[c.e][2],EL[c.e][1],EL[c.e][0])}${sgs(c).map(k=>it(SG[k][1],'#fff6ea',SG[k][0])).join('')}${c.pl?it(SG[c.pl][1],'#dcbcff',SG[c.pl][0]):''}</span></div>`};
+// Abre ou fecha a cápsula com os nomes por extenso
+const names=y=>{const w=y.offsetWidth,h=y.offsetHeight;y.classList.toggle('full');if(calm())return;const W=y.offsetWidth,H=y.offsetHeight;y.animate([{width:w+'px',height:h+'px'},{width:W+'px',height:H+'px'}],{duration:240,easing:'cubic-bezier(.2,.8,.3,1)'});y.querySelectorAll('em').forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:260}))};
 const legend=c=>[EL[c.e][0],...sgs(c).map(k=>SG[k][0]),...(c.pl?[SG[c.pl][0]]:[])].join(', ');
 const spoken=c=>`, número ${c.nu}, elemento ${EL[c.e][0]}${c.sg?', '+sgs(c).map(k=>SG[k][0]).join(', '):''}${c.pl?', planeta '+SG[c.pl][0]:''}`;
 // inv: undefined na galeria (mostra tudo), true ou false na leitura
@@ -137,7 +142,7 @@ b.setAttribute('aria-label',g.st===0?'Virar carta':g.st===1?c.n+(g.inv?' inverti
 if(cap)cap.textContent=g.st===0?'Toque para virar':g.st===1?c.n+(g.inv?', invertida':'')+'. Toque para ler':c.n};
 const turn=st=>{const was=g.st;g.st=st;save&&save();if(was===2)setTimeout(()=>b.getBoundingClientRect().top<0&&b.scrollIntoView({block:'start'}),160);if(matchMedia('(prefers-reduced-motion:reduce)').matches||!b.animate)return draw();
 b.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:150,easing:'ease-in'}).onfinish=()=>{draw();b.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:190,easing:'ease-out'})}};
-b.onclick=()=>turn(g.st===1?2:1);b.turn=turn;draw();return b}
+b.onclick=e=>{const y=e.target.closest('.sy');y?names(y):turn(g.st===1?2:1)};b.turn=turn;draw();return b}
 function show(v){if(v!=='pick')land();S.v=v;V.forEach(x=>$('v-'+x).hidden=x!==v);hist();scrollTo(0,0)}
 function hist(){$('low').hidden=S.v!=='home'||!H.length;$('hist').replaceChildren(...H.map((h,i)=>{const d=document.createElement('div'),o=document.createElement('button'),x=document.createElement('button');o.className='o';o.textContent=h.d+', '+SP[h.s][0]+': '+h.q;x.textContent='Apagar';o.onclick=()=>{S={...S,q:h.q,s:h.s,got:h.got.map(g=>({...g})),id:h.id};read()};x.onclick=()=>{H.splice(i,1);ls('tarot-h',H);hist()};d.append(o,x);return d}))}
 function map(el,face1){const p=SP[S.s],m=p[3];el.className='map';el.style.maxWidth=m[0]*(face1?92:66)+'px';el.style.aspectRatio=m[0]+'/'+m[1];
